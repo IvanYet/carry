@@ -1,0 +1,10 @@
+{
+  "original": {
+    "cycle_gate_c21g.py": "8443e5301140464fb02103b78617dd813824c9bb1ca20a0df36fbed993727520",
+    "arm_serial_ros_c20k.py": "faedf98223ffb2ff035b49e04574dbca2417487bfd197ec0cea6451cf46f2f47"
+  },
+  "installed": {
+    "cycle_gate_c21g.py": "e268eb10691537dfb058dcaa3195eb27e691bc864d6472082836f7f8dc4f3fd2",
+    "arm_serial_ros_c20k.py": "4e245ee11a161626a5aa04e9f730bf90b00c385e816ca686eca2d289d9c8366e"
+  }
+}

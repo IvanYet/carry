@@ -1,0 +1,6 @@
+# Orbbec arm camera, 640x400, flipped left-right like grasp_surface_v23.py
+train: images/train
+val: images/val
+names:
+  0: paper_bag
+  1: person

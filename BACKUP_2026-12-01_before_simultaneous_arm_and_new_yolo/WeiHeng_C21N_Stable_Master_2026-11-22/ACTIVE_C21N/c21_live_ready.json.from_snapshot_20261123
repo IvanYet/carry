@@ -1,0 +1,14 @@
+{
+  "q": [
+    1.0509,
+    -0.3497,
+    0.9001,
+    -1.499,
+    -0.2013,
+    0.04
+  ],
+  "capture_utc": "2026-11-23T06:59:11.491459+00:00",
+  "sample_count": 12,
+  "max_variability_rad": 0.0,
+  "source": "domain0 actual J2 bridge, stationary READY"
+}

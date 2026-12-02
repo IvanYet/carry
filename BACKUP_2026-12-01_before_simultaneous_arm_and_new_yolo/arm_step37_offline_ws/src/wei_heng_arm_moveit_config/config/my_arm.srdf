@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="my_arm">
+  <group name="arm">
+    <chain base_link="base_link" tip_link="gripper_base" />
+  </group>
+  <group name="gripper">
+    <joint name="left_finger_joint" />
+  </group>
+  <end_effector name="gripper_eef" parent_link="gripper_base" group="gripper" parent_group="arm" />
+  <group_state name="detection_pose" group="arm">
+    <joint name="base_joint" value="1.045600" />
+    <joint name="joint_1" value="-0.197600" />
+    <joint name="joint_2" value="0.901300" />
+    <joint name="joint_3" value="-1.499200" />
+    <joint name="joint_4" value="-0.200900" />
+  </group_state>
+  <group_state name="small_base_shift" group="arm">
+    <joint name="base_joint" value="1.105600" />
+    <joint name="joint_1" value="-0.197600" />
+    <joint name="joint_2" value="0.901300" />
+    <joint name="joint_3" value="-1.499200" />
+    <joint name="joint_4" value="-0.200900" />
+  </group_state>
+  <group_state name="gripper_closed" group="gripper">
+    <joint name="left_finger_joint" value="0.0000" />
+  </group_state>
+  <group_state name="gripper_open" group="gripper">
+    <joint name="left_finger_joint" value="0.0400" />
+  </group_state>
+  <disable_collisions link1="base_link" link2="link_1" reason="Adjacent" />
+  <disable_collisions link1="link_1" link2="link_2" reason="Adjacent" />
+  <disable_collisions link1="link_2" link2="link_3" reason="Adjacent" />
+  <disable_collisions link1="link_3" link2="link_4" reason="Adjacent" />
+  <disable_collisions link1="link_4" link2="link_5" reason="Adjacent" />
+  <disable_collisions link1="link_5" link2="gripper_base" reason="Adjacent" />
+  <disable_collisions link1="gripper_base" link2="left_finger" reason="Adjacent" />
+  <disable_collisions link1="gripper_base" link2="right_finger" reason="Adjacent" />
+  <disable_collisions link1="gripper_base" link2="camera_link" reason="Adjacent" />
+  <disable_collisions link1="left_finger" link2="right_finger" reason="Default" />
+</robot>

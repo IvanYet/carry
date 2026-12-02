@@ -1,0 +1,39 @@
+# joint_limits.yaml for my_robot_moveit_config/config/
+# Every number must be written as a float (1.0, not 1), or move_group crashes on startup.
+# Position limits come from the URDF. These speeds sit a little below the firmware's own ceiling,
+# so the firmware never has to slow a planned motion down.
+
+default_velocity_scaling_factor: 0.1
+default_acceleration_scaling_factor: 0.1
+
+joint_limits:
+  base_joint:
+    has_velocity_limits: true
+    max_velocity: 0.8
+    has_acceleration_limits: true
+    max_acceleration: 1.5
+  joint_1:
+    has_velocity_limits: true
+    max_velocity: 0.5
+    has_acceleration_limits: true
+    max_acceleration: 0.8
+  joint_2:
+    has_velocity_limits: true
+    max_velocity: 0.5
+    has_acceleration_limits: true
+    max_acceleration: 0.8
+  joint_3:
+    has_velocity_limits: true
+    max_velocity: 0.8
+    has_acceleration_limits: true
+    max_acceleration: 1.5
+  joint_4:
+    has_velocity_limits: true
+    max_velocity: 0.8
+    has_acceleration_limits: true
+    max_acceleration: 1.5
+  left_finger_joint:
+    has_velocity_limits: true
+    max_velocity: 0.05
+    has_acceleration_limits: true
+    max_acceleration: 0.2

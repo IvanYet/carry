@@ -1,0 +1,7 @@
+navigation_ws/build/
+navigation_ws/install/
+navigation_ws/log/
+__pycache__/
+*.py[cod]
+*guest_gallery*.json
+*.tmp

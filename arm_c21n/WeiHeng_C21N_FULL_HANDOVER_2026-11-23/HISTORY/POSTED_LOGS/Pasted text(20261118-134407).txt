@@ -1,0 +1,159 @@
+chiew@chiew-Modern-15-B7M:~/Downloads$ python3 ~/Downloads/Step37B8C_Observed_vs_Estimated/step37b8c_review.py markers
+WEI HENG STEP 37B-8C: CURRENT PLANE-ESTIMATED VS HISTORICAL CONTACTS
+STATUS: BOTH_CONTACTS_ESTIMATED -- NOT depth-confirmed measured contacts
+NEW LEFT base_link m:   (0.1818, 0.4723, -0.1858)
+NEW RIGHT base_link m:  (0.2528, 0.4319, -0.1643)
+NEW midpoint m:        (0.2173, 0.4521, -0.17505)
+OLD midpoint m:        (0.27615, 0.4887, -0.15035)
+Midpoint displacement: 7.36 cm, cannot attribute to bag motion alone
+Contact separation:   8.45 cm; width-axis XY yaw -29.64 deg
+PHYSICAL GRIPPER: nominal clear fully-open width ~7.5 cm; pad length 7 cm
+NOTE: 8.45cm rim-contact separation does not establish the bag thickness;
+      plan the eventual grip across ~4-5cm depth, subject to measurements.
+REAL JOINTS (verified /arm_pose_preview/joint_states): [1.046, -0.3485, 0.9012, -1.4999, -0.2]
+REAL finger state reported 0.0000, despite gripper being physically open.
+With an assumed 20cm height, bottom z~-0.3750m,
+vs old model floor top -0.3600m; mismatch -1.51 cm.
+Historical bag scene and offline fixed /joint_states are NOT updated.
+PLAN: get repeated depth-confirmed points before replacing collision box.
+[WARN] [1795008463.782946754] [step37b8c_estimate_marker_preview]: VISUAL ONLY: current plane-estimated contacts, NOT measured!
+[WARN] [1795008463.783552302] [step37b8c_estimate_marker_preview]: In offline RViz add MarkerArray display topic /step37/current_estimated_bag_markers
+^CSTEP37B8C ERROR: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241
+chiew@chiew-Modern-15-B7M:~/Downloads$ source /opt/ros/humble/setup.bash
+export ROS_DOMAIN_ID=37
+source ~/arm_step37_offline_ws/install/setup.bash
+chiew@chiew-Modern-15-B7M:~/Downloads$ python3 ~/Downloads/Step37B9_Current_Measured_Scene/step37b9_plan.py solve
+STEP 37B-9 CURRENT MEASURED BAG, TENTATIVE TCP, VIRTUAL OPEN JAWS, NOT PHYSICAL GRASP
+URDF: /home/chiew/arm_step37_offline_ws/src/robot_arm/urdf/my_arm.urdf
+START gripper_base: [0.1846, 0.3116, 0.3825]
+CURRENT DEPTH-MEASURED bag contact midpoint: [np.float64(0.23081666666666667), np.float64(0.46238333333333337), np.float64(-0.17593333333333333)] floor z top -0.3600
+TCP model: GRIPPER BASE local +Z = 0.1375 m (estimated 0.130-0.150 m)
+JAWS (OFFLINE only): left_finger_joint=0.0350 m, nominal separation=7.0 cm
+CONSERVATIVE bag box top=-0.1600 m; old floor top=-0.3600 m; measured rim z~-0.1759 m
+PAD: physical open gap ~7.5cm, pad start ~9cm from joint4 rotation; CAD TCP still tentative 13.75cm
+IMPORTANT: exact physical motor centre-to-gripper_base origin and pad surfaces are UNVERIFIED
+IMPORTANT: Three-frame bag observations are direct measured but camera EXTRINSICS remain UNVERIFIED
+LOCAL 5-DOF SEARCH (not MoveIt collision validated)
+IMPORTANT: provisional TCP = gripper_base frame translated 0.1375 m along local +Z
+TENTATIVE! CAD-derived estimate; real pad centre must be measured.
+Bag normal: [0.489  0.8723 0.    ] ; camera-facing side: -normal
+6 NEW-SCENE exterior target points, 10-16 cm above current measured rim
+  P6_front_mid_near | FK error 0.02 cm | alignment 1.000 | down 1.000 | min-limit-margin 0.074 rad
+    target proxy XYZ (m): [0.1623, 0.3403, -0.0759]
+    joint rad: [1.1357, -0.766, 0.2524, -1.0517, -1.4756]
+  P1_front_high | FK error 0.02 cm | alignment 0.997 | down 0.997 | min-limit-margin 0.061 rad
+    target proxy XYZ (m): [0.1428, 0.3054, -0.0159]
+    joint rad: [1.1442, -0.5837, 0.2174, -1.2773, -1.4886]
+  P5_front_mid_far | FK error 0.02 cm | alignment 1.000 | down 1.000 | min-limit-margin 0.646 rad
+    target proxy XYZ (m): [0.1232, 0.2705, -0.0759]
+    joint rad: [1.1556, -0.515, -0.1805, -0.8942, 1.6628]
+  P4_front_high_near | FK error 0.07 cm | alignment 0.999 | down 1.000 | min-limit-margin 0.295 rad
+    target proxy XYZ (m): [0.1623, 0.3403, -0.0159]
+    joint rad: [1.1339, -0.656, 0.3377, -1.2446, 1.5973]
+  P2_front_high_far | FK error 0.09 cm | alignment 0.998 | down 1.000 | min-limit-margin 0.145 rad
+    target proxy XYZ (m): [0.1232, 0.2705, -0.0159]
+    joint rad: [1.1586, -0.3576, -0.1174, -1.0967, -1.4055]
+  P3_front_mid | FK error 0.07 cm | alignment 0.999 | down 1.000 | min-limit-margin 0.575 rad
+    target proxy XYZ (m): [0.1428, 0.3054, -0.0759]
+    joint rad: [1.1424, -0.6346, 0.0222, -0.9654, 1.6053]
+chiew@chiew-Modern-15-B7M:~/Downloads$ python3 ~/Downloads/Step37B9_Current_Measured_Scene/step37b9_plan.py check
+STEP 37B-9 CURRENT MEASURED BAG, TENTATIVE TCP, VIRTUAL OPEN JAWS, NOT PHYSICAL GRASP
+URDF: /home/chiew/arm_step37_offline_ws/src/robot_arm/urdf/my_arm.urdf
+START gripper_base: [0.1846, 0.3116, 0.3825]
+CURRENT DEPTH-MEASURED bag contact midpoint: [np.float64(0.23081666666666667), np.float64(0.46238333333333337), np.float64(-0.17593333333333333)] floor z top -0.3600
+TCP model: GRIPPER BASE local +Z = 0.1375 m (estimated 0.130-0.150 m)
+JAWS (OFFLINE only): left_finger_joint=0.0350 m, nominal separation=7.0 cm
+CONSERVATIVE bag box top=-0.1600 m; old floor top=-0.3600 m; measured rim z~-0.1759 m
+PAD: physical open gap ~7.5cm, pad start ~9cm from joint4 rotation; CAD TCP still tentative 13.75cm
+IMPORTANT: exact physical motor centre-to-gripper_base origin and pad surfaces are UNVERIFIED
+IMPORTANT: Three-frame bag observations are direct measured but camera EXTRINSICS remain UNVERIFIED
+LOCAL 5-DOF SEARCH (not MoveIt collision validated)
+IMPORTANT: provisional TCP = gripper_base frame translated 0.1375 m along local +Z
+TENTATIVE! CAD-derived estimate; real pad centre must be measured.
+Bag normal: [0.489  0.8723 0.    ] ; camera-facing side: -normal
+6 NEW-SCENE exterior target points, 10-16 cm above current measured rim
+  P6_front_mid_near | FK error 0.02 cm | alignment 1.000 | down 1.000 | min-limit-margin 0.074 rad
+    target proxy XYZ (m): [0.1623, 0.3403, -0.0759]
+    joint rad: [1.1357, -0.766, 0.2524, -1.0517, -1.4756]
+  P1_front_high | FK error 0.02 cm | alignment 0.997 | down 0.997 | min-limit-margin 0.061 rad
+    target proxy XYZ (m): [0.1428, 0.3054, -0.0159]
+    joint rad: [1.1442, -0.5837, 0.2174, -1.2773, -1.4886]
+  P5_front_mid_far | FK error 0.02 cm | alignment 1.000 | down 1.000 | min-limit-margin 0.646 rad
+    target proxy XYZ (m): [0.1232, 0.2705, -0.0759]
+    joint rad: [1.1556, -0.515, -0.1805, -0.8942, 1.6628]
+  P4_front_high_near | FK error 0.07 cm | alignment 0.999 | down 1.000 | min-limit-margin 0.295 rad
+    target proxy XYZ (m): [0.1623, 0.3403, -0.0159]
+    joint rad: [1.1339, -0.656, 0.3377, -1.2446, 1.5973]
+  P2_front_high_far | FK error 0.09 cm | alignment 0.998 | down 1.000 | min-limit-margin 0.145 rad
+    target proxy XYZ (m): [0.1232, 0.2705, -0.0159]
+    joint rad: [1.1586, -0.3576, -0.1174, -1.0967, -1.4055]
+  P3_front_mid | FK error 0.07 cm | alignment 0.999 | down 1.000 | min-limit-margin 0.575 rad
+    target proxy XYZ (m): [0.1428, 0.3054, -0.0759]
+    joint rad: [1.1424, -0.6346, 0.0222, -0.9654, 1.6053]
+OFFLINE SAFETY: allow_trajectory_execution=False, moveit_manage_controllers=False (domain 37)
+SCENE VERIFIED: step37b9_current_measured_bag_envelope center [0.2308, 0.4624, -0.26]
+SCENE VERIFIED: step37b_ground_floor center [0.0, 0.0, -0.37]
+FK CROSS-CHECK: custom URDF vs MoveIt = 0.00 mm
+START STATE VALID: True contacts: []
+GOAL P6_front_mid_near state valid True contacts: []
+GOAL P1_front_high state valid True contacts: []
+GOAL P5_front_mid_far state valid True contacts: []
+GOAL P4_front_high_near state valid True contacts: []
+GOAL P2_front_high_far state valid True contacts: []
+GOAL P3_front_mid state valid True contacts: []
+CHECK COMPLETE: 6 collision-free goal configurations (not yet checked for a collision-free PATH)
+chiew@chiew-Modern-15-B7M:~/Downloads$ python3 ~/Downloads/Step37B9_Current_Measured_Scene/step37b9_plan.py plan
+STEP 37B-9 CURRENT MEASURED BAG, TENTATIVE TCP, VIRTUAL OPEN JAWS, NOT PHYSICAL GRASP
+URDF: /home/chiew/arm_step37_offline_ws/src/robot_arm/urdf/my_arm.urdf
+START gripper_base: [0.1846, 0.3116, 0.3825]
+CURRENT DEPTH-MEASURED bag contact midpoint: [np.float64(0.23081666666666667), np.float64(0.46238333333333337), np.float64(-0.17593333333333333)] floor z top -0.3600
+TCP model: GRIPPER BASE local +Z = 0.1375 m (estimated 0.130-0.150 m)
+JAWS (OFFLINE only): left_finger_joint=0.0350 m, nominal separation=7.0 cm
+CONSERVATIVE bag box top=-0.1600 m; old floor top=-0.3600 m; measured rim z~-0.1759 m
+PAD: physical open gap ~7.5cm, pad start ~9cm from joint4 rotation; CAD TCP still tentative 13.75cm
+IMPORTANT: exact physical motor centre-to-gripper_base origin and pad surfaces are UNVERIFIED
+IMPORTANT: Three-frame bag observations are direct measured but camera EXTRINSICS remain UNVERIFIED
+LOCAL 5-DOF SEARCH (not MoveIt collision validated)
+IMPORTANT: provisional TCP = gripper_base frame translated 0.1375 m along local +Z
+TENTATIVE! CAD-derived estimate; real pad centre must be measured.
+Bag normal: [0.489  0.8723 0.    ] ; camera-facing side: -normal
+6 NEW-SCENE exterior target points, 10-16 cm above current measured rim
+  P6_front_mid_near | FK error 0.02 cm | alignment 1.000 | down 1.000 | min-limit-margin 0.074 rad
+    target proxy XYZ (m): [0.1623, 0.3403, -0.0759]
+    joint rad: [1.1357, -0.766, 0.2524, -1.0517, -1.4756]
+  P1_front_high | FK error 0.02 cm | alignment 0.997 | down 0.997 | min-limit-margin 0.061 rad
+    target proxy XYZ (m): [0.1428, 0.3054, -0.0159]
+    joint rad: [1.1442, -0.5837, 0.2174, -1.2773, -1.4886]
+  P5_front_mid_far | FK error 0.02 cm | alignment 1.000 | down 1.000 | min-limit-margin 0.646 rad
+    target proxy XYZ (m): [0.1232, 0.2705, -0.0759]
+    joint rad: [1.1556, -0.515, -0.1805, -0.8942, 1.6628]
+  P4_front_high_near | FK error 0.07 cm | alignment 0.999 | down 1.000 | min-limit-margin 0.295 rad
+    target proxy XYZ (m): [0.1623, 0.3403, -0.0159]
+    joint rad: [1.1339, -0.656, 0.3377, -1.2446, 1.5973]
+  P2_front_high_far | FK error 0.09 cm | alignment 0.998 | down 1.000 | min-limit-margin 0.145 rad
+    target proxy XYZ (m): [0.1232, 0.2705, -0.0159]
+    joint rad: [1.1586, -0.3576, -0.1174, -1.0967, -1.4055]
+  P3_front_mid | FK error 0.07 cm | alignment 0.999 | down 1.000 | min-limit-margin 0.575 rad
+    target proxy XYZ (m): [0.1428, 0.3054, -0.0759]
+    joint rad: [1.1424, -0.6346, 0.0222, -0.9654, 1.6053]
+OFFLINE SAFETY: allow_trajectory_execution=False, moveit_manage_controllers=False (domain 37)
+SCENE VERIFIED: step37b9_current_measured_bag_envelope center [0.2308, 0.4624, -0.26]
+SCENE VERIFIED: step37b_ground_floor center [0.0, 0.0, -0.37]
+FK CROSS-CHECK: custom URDF vs MoveIt = 0.00 mm
+START STATE VALID: True contacts: []
+GOAL P6_front_mid_near state valid True contacts: []
+GOAL P1_front_high state valid True contacts: []
+GOAL P5_front_mid_far state valid True contacts: []
+GOAL P4_front_high_near state valid True contacts: []
+GOAL P2_front_high_far state valid True contacts: []
+GOAL P3_front_mid state valid True contacts: []
+TRY PATH: P6_front_mid_near q= [1.1357, -0.766, 0.2524, -1.0517, -1.4756]
+  PLAN SUCCESS; trajectory points: 166 planning time 0.016 s; final max-joint-error 0.0074 rad
+POST-PLAN SAFETY: 25/166 sampled trajectory states valid (MoveIt planner checks full geometric path)
+STEP 37B-9 RESULT: COLLISION-CHECKED VIRTUAL WAYPOINT WITH TENTATIVE TCP FOUND
+PATH GOAL JOINTS: [1.1357, -0.766, 0.2524, -1.0517, -1.4756]
+PROXY XYZ (m): [0.1621, 0.3403, -0.0759]
+PROXY TARGET (m): [0.1623, 0.3403, -0.0759]
+Note: TCP is tentative, the bag scene is CURRENT DIRECT-MEASURED but EXTRINSICS UNVERIFIED, and the target is NOT a contact pose.
+RVIZ PREVIEW: published to /display_planned_path (read-only); check MotionPlanning > Planned Path display
+chiew@chiew-Modern-15-B7M:~/Downloads$ 

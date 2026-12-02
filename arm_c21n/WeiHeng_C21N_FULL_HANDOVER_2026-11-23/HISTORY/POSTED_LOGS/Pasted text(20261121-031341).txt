@@ -1,0 +1,268 @@
+    mid = tuple((x+y)/2 for x,y in zip(LEFT, RIGHT))
+    dx, dy = RIGHT[0]-LEFT[0], RIGHT[1]-LEFT[1]
+    yaw = math.atan2(dy, dx)
+    norm = math.hypot(dx, dy)
+    if norm <= 1e-8:
+        raise ValueError('Contact points indistinguishable in XY; cannot estimate yaw')
+    normal = (-dy/norm, dx/norm)
+    physical = (0.15, 0.05, 0.20)  # physical width, max depth, height, metres
+    # Assumes contacts are on a wall near the rim, but whether the bag extends
+    # toward +normal or -normal is UNKNOWN. Thus an envelope centred at the wall:
+    # +/-5 cm normal covers both possible physical bag wall-to-back extents.
+    envelope = (physical[0], 0.10, physical[2])
+    floor_z = -0.36         # previously MEASURED, but approximate
+    floor_thickness = 0.02
+    floor = ((0.0, 0.0, floor_z-floor_thickness/2), (2.0, 2.0, floor_thickness))
+    # Floor-anchored CONSERVATIVE envelope: top z=-0.1600, about 1.6cm ABOVE
+    # the observed rim z~-0.1759; avoids pretending bag bottom sits under the floor.
+    # Assumes floor top=-0.36 and approx physical bag height=0.20, BOTH UNVERIFIED.
+    bag_center = (mid[0], mid[1], floor_z+physical[2]/2)
+    return {'mid': mid, 'yaw':yaw, 'normal':normal,
+            'physical':physical, 'envelope':envelope,
+            'bag_center':bag_center, 'floor_center':floor[0], 'floor_dimensions':floor[1],
+            'bag_bottom':mid[2]-physical[2], 'floor_top':floor_z,
+            'wall_candidates': [
+                (mid[0]+sign*physical[1]/2*normal[0], mid[1]+sign*physical[1]/2*normal[1])
+                for sign in (1,-1)
+            ]}
+
+
+def preview():
+    g = geometry()
+    fmt = lambda point: '('+', '.join(f'{x:+.4f}' for x in point)+')'
+    print('STEP 37B-9 — CURRENT 3-FRAME DIRECT-MEASURED CONTACTS (base_link metres)')
+    print('Contact midpoint / upper-wall rim:',fmt(g['mid']))
+    print(f'Estimated rim width-axis yaw: {g["yaw"]:+.4f} rad ({math.degrees(g["yaw"]):+.2f} deg)')
+    print('Actual measured bag size: width=15 cm, depth=4–5 cm, height=20 cm')
+    print('Collision BAG ENVELOPE: width=15 cm, depth=10 cm, height=20 cm')
+    print('Why 10 cm depth? Bag body could be on either side of the measured wall.')
+    print('Bag envelope centre:',fmt(g['bag_center']))
+    print('Possible actual bag centre XY (depending which side is inward):')
+    for p in g['wall_candidates']: print('   ',fmt(p))
+    print('Ground top relative to base_link: z=-0.3600 m (approx)')
+    print('Ground collision box centre:',fmt(g['floor_center']))
+    print('Bag inferred bottom Z (height-from-rim):',f'{g["bag_bottom"]:+.4f} m')
+    print('Floor-anchored box TOP z:', f'{g["floor_top"]+g["envelope"][2]:+.4f} m')
+    print('WARNING: floor-anchored envelope extends above measured rim ~1.59cm; not a true geometry calibration')
+    print('Inferred bag-bottom gap above ground:',f'{100*(g["bag_bottom"]-g["floor_top"]):.2f} cm')
+    print('MODEL: read-only collision approximation, not verified grasp pose')
+    return g
+
+
+def service_call(node, typ, name, request, *, timeout=12.0):
+    import rclpy
+    client = node.create_client(typ, name)
+    try:
+        if not client.wait_for_service(timeout_sec=timeout):
+            raise RuntimeError(f'Service {name} not available; ensure Step37 offline move_group is running')
+        future = client.call_async(request)
+        rclpy.spin_until_future_complete(node, future, timeout_sec=timeout)
+        if not future.done():
+            raise RuntimeError(f'Timed out waiting for {name}')
+        exc = future.exception()
+        if exc:
+            raise RuntimeError(f'Service {name} failed: {exc}')
+        return future.result()
+    finally:
+        node.destroy_client(client)
+
+
+def verify_offline(node):
+    from rcl_interfaces.srv import GetParameters
+    from rcl_interfaces.msg import ParameterType
+    req = GetParameters.Request()
+    req.names = ['allow_trajectory_execution','moveit_manage_controllers']
+    res = service_call(node, GetParameters, '/move_group/get_parameters', req)
+    if len(res.values)!=2 or any(v.type!=ParameterType.PARAMETER_BOOL or v.bool_value for v in res.values):
+        raise RuntimeError('Both offline execution/controller safety parameters must be EXPLICIT bool False')
+    print('OFFLINE SAFETY: both execution and controller management explicitly False')
+
+
+def make_box(id, dimensions, xyz, yaw, operation, stamp):
+    from moveit_msgs.msg import CollisionObject
+    from shape_msgs.msg import SolidPrimitive
+    from geometry_msgs.msg import Pose
+    obj = CollisionObject()
+    obj.id = id
+    obj.header.frame_id = 'base_link'
+    obj.header.stamp = stamp
+    # CollisionObject.pose is the object-to-header transform. A zero quaternion
+    # is not valid: use identity and locate the box via primitive_poses.
+    obj.pose.orientation.w = 1.0
+    obj.operation = operation
+    if operation == CollisionObject.ADD:
+        primitive = SolidPrimitive()
+        primitive.type = SolidPrimitive.BOX
+        primitive.dimensions = [float(x) for x in dimensions]
+        pose = Pose()
+        pose.position.x, pose.position.y, pose.position.z = [float(x) for x in xyz]
+        pose.orientation.z = math.sin(yaw/2)
+        pose.orientation.w = math.cos(yaw/2)
+        obj.primitives = [primitive]
+        obj.primitive_poses = [pose]
+    return obj
+
+
+def check_world(node):
+    from moveit_msgs.srv import GetPlanningScene
+    from moveit_msgs.msg import PlanningSceneComponents
+    req = GetPlanningScene.Request()
+    req.components.components = PlanningSceneComponents.WORLD_OBJECT_GEOMETRY
+    res = service_call(node, GetPlanningScene, '/get_planning_scene', req)
+    selected = {obj.id: obj for obj in res.scene.world.collision_objects if obj.id in (BAG_ID,FLOOR_ID,OLD_BAG_ID)}
+    print('MOVEIT WORLD OBJECTS:')
+    for ident in (BAG_ID, FLOOR_ID, OLD_BAG_ID):
+        obj = selected.get(ident)
+        if not obj: print('  ABSENT:',ident);continue
+        box = obj.primitives[0] if obj.primitives else None
+        pose = obj.primitive_poses[0] if obj.primitive_poses else None
+        print('  PRESENT:',ident)
+        if box and pose:
+            print('     dimensions (m):',list(round(v,4) for v in box.dimensions))
+            print('     center (m):',f'({pose.position.x:+.4f}, {pose.position.y:+.4f}, {pose.position.z:+.4f})')
+    return BAG_ID in selected and FLOOR_ID in selected and OLD_BAG_ID not in selected
+
+
+def check_start(node):
+    from moveit_msgs.srv import GetStateValidity
+    req = GetStateValidity.Request()
+    req.group_name = 'arm'
+    req.robot_state.joint_state.name = NAMES
+    req.robot_state.joint_state.position = POSITIONS
+    res = service_call(node, GetStateValidity, '/check_state_validity', req)
+    print('STEP 37B9 CURRENT START POSE VALID:', bool(res.valid))
+    pairs = {}
+    for contact in res.contacts:
+        p = tuple(sorted((contact.contact_body_1,contact.contact_body_2)))
+        pairs[p] = max(pairs.get(p, 0.0),float(contact.depth))
+    for p, depth in sorted(pairs.items()):
+        print('  COLLISION:',p[0],'<->',p[1],f'depth={1000*depth:.2f} mm')
+    if not res.valid:
+        print('STOP: do NOT disable world collisions just to make MoveIt plan green.')
+    return bool(res.valid)
+
+
+def apply_scene(node, restore=False):
+    from moveit_msgs.srv import ApplyPlanningScene
+    from moveit_msgs.msg import CollisionObject, PlanningScene, ObjectColor
+    from std_msgs.msg import ColorRGBA
+    g=geometry()
+    stamp=node.get_clock().now().to_msg()
+    old_mid=tuple((a+b)/2 for a,b in zip(OLD_LEFT,OLD_RIGHT))
+    old_yaw=math.atan2(OLD_RIGHT[1]-OLD_LEFT[1],OLD_RIGHT[0]-OLD_LEFT[0])
+    old_center=(old_mid[0],old_mid[1],old_mid[2]-0.10)
+    if restore:
+        # restore ONLY historical bag; retain floor and unrelated world objects
+        objs=[make_box(BAG_ID,(.15,.10,.20),g['bag_center'],g['yaw'],CollisionObject.REMOVE,stamp),
+              make_box(OLD_BAG_ID,(.15,.10,.20),old_center,old_yaw,CollisionObject.ADD,stamp)]
+        ident=OLD_BAG_ID
+    else:
+        # removes historical bag from planner world; retains floor and everything else
+        objs=[make_box(OLD_BAG_ID,(.15,.10,.20),old_center,old_yaw,CollisionObject.REMOVE,stamp),
+              make_box(BAG_ID,g['envelope'],g['bag_center'],g['yaw'],CollisionObject.ADD,stamp)]
+        ident=BAG_ID
+    scene=PlanningScene()
+    scene.is_diff=True
+    scene.robot_state.is_diff=True
+    scene.world.collision_objects=objs
+    c=ObjectColor();c.id=ident
+    c.color=ColorRGBA(r=.96 if not restore else .97,g=.34 if not restore else .70,b=.16 if not restore else .10,a=.65)
+    scene.object_colors.append(c)
+    req=ApplyPlanningScene.Request();req.scene=scene
+    res=service_call(node,ApplyPlanningScene,'/apply_planning_scene',req)
+    if not res.success: raise RuntimeError('MoveIt rejected scene update')
+    print('APPLIED:', 'historical restored' if restore else 'current direct-measured provisional envelope')
+    check_world(node)
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('action',choices=('preview','apply','check','restore'),help='preview needs no ROS; apply/check/restore require OFFLINE domain 37')
+    args=p.parse_args()
+    preview()
+    if args.action == 'preview':return 0
+    if os.environ.get('ROS_DOMAIN_ID') != '37':
+        raise RuntimeError('Refusing to contact ROS: export ROS_DOMAIN_ID=37 for OFFLINE ONLY')
+    import rclpy
+    rclpy.init()
+    node=rclpy.create_node('step37b_scene_tool')
+    try:
+        verify_offline(node)
+        if args.action == 'apply':
+            apply_scene(node)
+            good=check_world(node)
+            if not good: raise RuntimeError('Current bag not confirmed or historical box still present')
+            if not check_start(node): raise RuntimeError('New virtual start invalid; stop and diagnose')
+        elif args.action == 'restore':
+            apply_scene(node,restore=True)
+        elif args.action == 'check':
+            is_new=check_world(node)
+            if not is_new:
+                raise RuntimeError('Expected ONLY new current bag plus floor; old bag still present or new missing')
+            if not check_start(node):
+                raise RuntimeError('New start with virtual open jaws is not collision valid')
+        return 0
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()
+
+
+if __name__=='__main__':
+    try:sys.exit(main())
+    except Exception as exc:
+        print('STEP37B9 ERROR:',exc,file=sys.stderr)
+        sys.exit(2)
+
+========== C20I SCENE REQUIREMENTS ==========
+8-from scipy.optimize import least_squares
+9-from scipy.spatial.transform import Rotation
+10-from fk_core import Chain, JOINTS
+11-ROOT=Path(__file__).resolve().parent
+12-LEFT=np.array([.2294,.5054,-.1497]);RIGHT=np.array([.2932,.4658,-.1267]); MID=(LEFT+RIGHT)/2
+13-OLD=np.array([.28025,.50565,-.1562]);DELTA=MID-OLD
+14-NORMAL=np.array([.5273628617781424,.8496401661981193,0.])
+15-E=np.array([1.06651,-1.2,.92,-.69025,1.60130]); PREVIOUS_E_PROXY=np.array([.29573,.52839,-.06355])
+16:BAG_ID='step37b9_current_measured_bag_envelope'; FLOOR_ID='step37b_ground_floor'
+17-def guard(q):
+18- if not .94<=q[0]<=1.17:return 'A0 conservative bound'
+19- if not -1.205<=q[1]<=-.28:return 'A1 conservative bound'
+20- if not .69<=q[2]<=1.25:return 'A2 conservative bound'
+21- if not -1.56<=q[3]<=-.30:return 'A3 conservative bound'
+22- if not -.26<=q[4]<=1.70:return 'A4 conservative bound'
+23- if q[1]<-1.10 and q[3]<-1.15:return 'C20C2 physical collision combination'
+24- return ''
+--
+55-  if a.type!=ParameterType.PARAMETER_BOOL or a.bool_value or c.type!=ParameterType.PARAMETER_BOOL or c.bool_value:raise RuntimeError('OFFLINE EXECUTION DISABLEMENT NOT VERIFIED')
+56-  chain=Chain(desc.string_value)
+57-  if np.linalg.norm(chain.proxy(E)-PREVIOUS_E_PROXY)>.004:raise RuntimeError('URDF proxy differs from verified C20E; STOP')
+58-  root=ET.fromstring(sem.string_value)
+59-  group=root.find("group[@name='arm']")
+60-  if group is None or group.find('chain') is None or group.find('chain').get('tip_link')!='gripper_base':raise RuntimeError('Unexpected SRDF arm tip')
+61-  scene_req=GetPlanningScene.Request();scene_req.components.components=PlanningSceneComponents.WORLD_OBJECT_GEOMETRY
+62-  scene=call(GetPlanningScene,'/get_planning_scene',scene_req).scene
+63:  objects={o.id:o for o in scene.world.collision_objects}
+64:  if BAG_ID not in objects or FLOOR_ID not in objects:raise RuntimeError('Known bag/floor scene objects missing; do not invent environment')
+65:  oldbag=objects[BAG_ID]
+66:  if len(oldbag.primitives)!=1 or not oldbag.primitive_poses:raise RuntimeError('Unexpected bag scene geometry')
+67:  dims=np.array(oldbag.primitives[0].dimensions)
+68:  if np.max(np.abs(dims-[.15,.10,.20]))>.003:raise RuntimeError('Unexpected bag collision dimensions')
+69-  # Replace only the previously established bag collision object in OFFLINE domain37.
+70-  # Box is an approximate obstacle, not a measured bag body or physical base plate.
+71:  newbag=CollisionObject();newbag.id=BAG_ID;newbag.header.frame_id='base_link';newbag.operation=CollisionObject.ADD
+72:  primitive=SolidPrimitive();primitive.type=SolidPrimitive.BOX;primitive.dimensions=[float(x) for x in dims]
+73-  pose=Pose();pose.position.x=float(MID[0]);pose.position.y=float(MID[1]);pose.position.z=-.26+float(DELTA[2])
+74-  yaw=math.atan2(float(RIGHT[1]-LEFT[1]),float(RIGHT[0]-LEFT[0]));quat=Rotation.from_euler('z',yaw).as_quat()
+75-  pose.orientation.x=float(quat[0]);pose.orientation.y=float(quat[1]);pose.orientation.z=float(quat[2]);pose.orientation.w=float(quat[3])
+76:  newbag.primitives=[primitive];newbag.primitive_poses=[pose]
+77:  patch=type(scene)();patch.is_diff=True;patch.world.collision_objects=[newbag]
+78-  ap=ApplyPlanningScene.Request();ap.scene=patch
+79:  applied=call(ApplyPlanningScene,'/apply_planning_scene',ap)
+80-  if not applied.success:raise RuntimeError('Offline planning scene bag update rejected')
+81-  print('[C20I SCENE] Updated only offline bag box to fresh midpoint',MID.tolist(),'yaw',math.degrees(yaw))
+82-  fk=GetPositionFK.Request();fk.header.frame_id='base_link';fk.fk_link_names=['gripper_base'];fk.robot_state.joint_state=js(q0)
+83-  answer=call(GetPositionFK,'/compute_fk',fk)
+84-  if answer.error_code.val!=1 or not answer.pose_stamped:raise RuntimeError('MoveIt FK unavailable')
+85-  p=answer.pose_stamped[0].pose.position
+86-  if np.linalg.norm(np.array([p.x,p.y,p.z])-chain.fk(q0)[:3,3])>.002:raise RuntimeError('URDF FK mismatch')
+87-  valid_client=node.create_client(GetStateValidity,'/check_state_validity')
+chiew@chiew-Modern-15-B7M:~/Download

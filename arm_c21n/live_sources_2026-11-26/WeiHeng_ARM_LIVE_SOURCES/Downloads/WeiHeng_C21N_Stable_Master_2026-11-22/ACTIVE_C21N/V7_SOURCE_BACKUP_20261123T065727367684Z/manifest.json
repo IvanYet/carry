@@ -1,0 +1,17 @@
+{
+  "original_sha256": {
+    "cycle_gate_c21.py": "0b71716c4de438a511162b4da313a6a2002b87b37129b50a4a3c5c54b031b181",
+    "cycle_gate_c21g.py": "e268eb10691537dfb058dcaa3195eb27e691bc864d6472082836f7f8dc4f3fd2",
+    "sequential_gate_c20k.py": "4438747d0f66485617cda33ffcd942627e05fe62a2c4fd8fb87bc3ee7af907d9",
+    "arm_serial_ros_c20k.py": "4e245ee11a161626a5aa04e9f730bf90b00c385e816ca686eca2d289d9c8366e",
+    "plan_fresh_moveit.py": "b0cad885bfdada15962dbe9ccdd74b1440fe216a9fda4f263dfd430861d8aebe",
+    "fk_core.py": "66b52adf97ef7e44e58ce8052a110e3061dfd12246a92c656eea1562399a737f",
+    "reference_arm_model.urdf": "9f8cf478e3d1d995fed68f7738c102abe4d620c19dd671be2bf738dfcfaf422b"
+  },
+  "patched_sha256": {
+    "arm_serial_ros_c20k.py": "7cbff30745b3aba523c805a89bc730d6ed5a76d1e9f808434fcb2a24148bb27c",
+    "cycle_gate_c21v7.py": "29d7c686b4fc982885fc2c3b589bc3b22fcc4aca486c71116cb9f51bb6be3764",
+    "v7_path.py": "104f1384407862380bf8ce3e095892cdcd7e0bc3e583a4f9c91c74c036001f6e",
+    "v7_audit.py": "6644ef20c7e18dcabf092992b05232f8b93d28ee07ca2b69a140731e6ac986a7"
+  }
+}

@@ -1,0 +1,6 @@
+path: /home/hao/Desktop/help me carry/yolo_orbbec_dataset/boot1
+train: images/train
+val: images/val
+names:
+  0: paper_bag
+  1: person

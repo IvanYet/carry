@@ -1,0 +1,171 @@
+    7	import numpy as np
+     8	from scipy.optimize import least_squares
+     9	from scipy.spatial.transform import Rotation
+    10	from fk_core import Chain,JOINTS
+    11	from sequential_gate_c20k import guard
+    12	from dynamic_target_c21e import fresh_empirical_target, RETREAT_FROM_LEGACY_M, EFFECTIVE_FORWARD_M, FORWARD_UNIT_BASE
+    13	from fresh_ik_c21f import fit_fresh_proxy
+    14	from lateral_c21k import corrected_target, LEFT_M
+    15	ROOT=Path(__file__).resolve().parent
+    16	REFERENCE_MID=np.array([.2613,.4856,-.1382]);REFERENCE_PROXY=np.array([.3020887286089328,.5491227387317361,-.04555420044336177])
+    17	REFERENCE_GOAL=np.array([1.0736048885981044,-1.2,.9305379603766826,-.6044361506238767,1.6013])
+    18	E=np.array([1.06651,-1.2,.92,-.69025,1.60130]);OLD_E_PROXY=np.array([.29572531124358203,.5283900107542265,-.06355420044336178])
+    19	REF_YAW=math.degrees(math.atan2(.4658-.5054,.2932-.2294))
+    20	BAG_ID='step37b9_current_measured_bag_envelope';FLOOR_ID='step37b_ground_floor'
+    21	READY=np.array([1.060,-.350,.900,-1.500,-.200]);ORDER=(0,2,4,3,1);RETURN_ORDER=(1,3,4,2,0)
+    22	
+    23	def main():
+    24	 if os.getenv('ROS_DOMAIN_ID')!='37':raise RuntimeError('ROS_DOMAIN_ID=37 required')
+    25	 import rclpy
+    26	 from moveit_msgs.srv import GetPlanningScene,ApplyPlanningScene,GetStateValidity,GetPositionFK
+    27	 from moveit_msgs.msg import PlanningSceneComponents,CollisionObject
+    28	 from rcl_interfaces.srv import GetParameters
+    29	 from rcl_interfaces.msg import ParameterType
+    30	 from sensor_msgs.msg import JointState
+    31	 from shape_msgs.msg import SolidPrimitive
+    32	 from geometry_msgs.msg import Pose
+    33	 from datetime import datetime,timezone
+    34	 data=json.loads((ROOT/'c21_live_detection.json').read_text())
+    35	 base=data['/arm_orbbec/contacts_base_readonly']['payload'];cam=data['/task1/arm_camera/bag_grasp_candidates']['payload']
+    36	 ready=json.loads((ROOT/'c21_live_ready.json').read_text());q0=np.array(ready['q'][:5]);grip=float(ready['q'][5])
+    37	 now=datetime.now(timezone.utc)
+    38	 age=(now-datetime.fromisoformat(ready['capture_utc'])).total_seconds()
+    39	 if age<0 or age>180:raise RuntimeError('READY/detection capture older than 3min; rerun ./PLAN_FRESH.sh')
+    40	 if abs(grip-.04)>.003 or np.max(np.abs(q0-READY))>.03:raise RuntimeError('not at READY with gripper OPEN')
+    41	 if guard(q0):raise RuntimeError('current joint state outside incident guards')
+    42	 if base['status']!='BOTH_CONTACTS_MEASURED' or cam['status']!='BOTH_CONTACTS_MEASURED':raise RuntimeError('measurement status changed')
+    43	 L=np.array(base['left_base_xyz_m'],float);R=np.array(base['right_base_xyz_m'],float);mid=(L+R)/2
+    44	 yaw=math.degrees(math.atan2(R[1]-L[1],R[0]-L[0]))
+    45	 if abs(yaw-REF_YAW)>8:raise RuntimeError('handle yaw changed >8deg; no empirical yaw validation')
+    46	 if float(base['separation_m'])<.060 or float(base['separation_m'])>.095:raise RuntimeError('handle separation out of range')
+    47	 # Start with C20J +48mm measured-reference correction, retract 35mm in original forward direction.
+    48	 # Effective forward addition is +13mm, while the independent camera-left offset stays +15mm.
+    49	 # Do not reject merely because the bag's new position exceeds 45mm shift.
+    50	 # Reachability, conservative joint guards and complete MoveIt path validation still apply.
+    51	 target,delta,shift_m=fresh_empirical_target(mid,REFERENCE_MID,REFERENCE_PROXY)
+    52	 uncorrected_target=target.copy()
+    53	 target,lateral_offset=corrected_target(target,L,R,LEFT_M)
+    54	 print('C21N FORWARD CORRECTION: +13.0mm, reduced by 35.0mm from C20J +48.0mm (20.0mm back from C21M)')
+    55	 print('C21K CAMERA-LEFT LATERAL CORRECTION: 15.0mm (toward the fresh left contact; horizontal base XY)')
+    56	 print('C21K TARGET BEFORE',np.round(uncorrected_target,6).tolist(),
+    57	       'BASE XY SHIFT',np.round(lateral_offset,6).tolist(),
+    58	       'CORRECTED TARGET',np.round(target,6).tolist())
+    59	 print('DETECTED midpoint',mid.tolist(),'delta_mm',(delta*1e3).round(2).tolist(),'yaw_deg',round(yaw,2))
+    60	 print('C21E DYNAMIC RETARGET shift_mm',round(shift_m*1000,2),
+    61	       '(45mm legacy cap removed; displacement is not a calibration guarantee)')
+    62	 print('C21N +13mm empirical forward correction PLUS camera-left 15mm: base-frame proxy target',target.tolist(),
+    63	       'mount_calibrated',base.get('camera_mount_calibrated'),'arm_position_live',base.get('arm_position_live'))
+    64	 rclpy.init();node=rclpy.create_node('c21b_fresh_offline_moveit_planner')
+    65	 def call(typ,name,req,timeout=15):
+    66	  client=node.create_client(typ,name)
+    67	  try:
+    68	   if not client.wait_for_service(timeout_sec=timeout):raise RuntimeError('service unavailable '+name)
+    69	   f=client.call_async(req);rclpy.spin_until_future_complete(node,f,timeout_sec=timeout)
+    70	   if not f.done() or f.exception():raise RuntimeError('service call failed '+name)
+    71	   return f.result()
+    72	  finally:node.destroy_client(client)
+    73	 def js(q,grip_val=.04):
+    74	  j=JointState();j.name=list(JOINTS)+['left_finger_joint'];j.position=[float(x) for x in q]+[float(grip_val)];return j
+    75	 try:
+    76	  params=call(GetParameters,'/move_group/get_parameters',GetParameters.Request(names=['allow_trajectory_execution','moveit_manage_controllers','robot_description','robot_description_semantic']))
+    77	  if len(params.values)!=4:raise RuntimeError('missing MoveIt parameters')
+    78	  a,c,desc,sem=params.values
+    79	  if a.type!=ParameterType.PARAMETER_BOOL or a.bool_value or c.type!=ParameterType.PARAMETER_BOOL or c.bool_value:raise RuntimeError('offline execution must be disabled')
+    80	  chain=Chain(desc.string_value)
+    81	  if np.linalg.norm(chain.proxy(E)-OLD_E_PROXY)>.002:raise RuntimeError('URDF differs from physically used C20J reference')
+    82	  group=ET.fromstring(sem.string_value).find("group[@name='arm']")
+    83	  if group is None or group.find('chain') is None or group.find('chain').get('tip_link')!='gripper_base':raise RuntimeError('unexpected MoveIt group')
+    84	  scene_req=GetPlanningScene.Request();scene_req.components.components=PlanningSceneComponents.WORLD_OBJECT_GEOMETRY
+    85	  scene=call(GetPlanningScene,'/get_planning_scene',scene_req).scene
+    86	  objs={o.id:o for o in scene.world.collision_objects}
+    87	  if not BAG_ID in objs or not FLOOR_ID in objs:raise RuntimeError('bag/floor collision objects missing')
+    88	  old=objs[BAG_ID]
+    89	  if len(old.primitives)!=1 or not old.primitive_poses:raise RuntimeError('bag collision shape mismatch')
+    90	  dims=np.array(old.primitives[0].dimensions)
+    91	  if np.max(np.abs(dims-[.15,.10,.20]))>.003:raise RuntimeError('bag envelope changed')
+    92	  bag=CollisionObject();bag.id=BAG_ID;bag.header.frame_id='base_link';bag.operation=CollisionObject.ADD
+    93	  solid=SolidPrimitive();solid.type=SolidPrimitive.BOX;solid.dimensions=[float(x) for x in dims]
+    94	  pose=Pose();pose.position.x=float(mid[0]);pose.position.y=float(mid[1]);pose.position.z=-.26
+    95	  quat=Rotation.from_euler('z',math.radians(yaw)).as_quat()
+    96	  pose.orientation.x=float(quat[0]);pose.orientation.y=float(quat[1]);pose.orientation.z=float(quat[2]);pose.orientation.w=float(quat[3])
+    97	  bag.primitives=[solid];bag.primitive_poses=[pose]
+    98	  patch=type(scene)();patch.is_diff=True;patch.robot_state.is_diff=True;patch.world.collision_objects=[bag]
+    99	  req=ApplyPlanningScene.Request();req.scene=patch
+   100	  if not call(ApplyPlanningScene,'/apply_planning_scene',req).success:raise RuntimeError('planning scene update refused')
+   101	  print('OFFLINE SCENE updated new bag and yaw; floor unchanged')
+   102	  # Search the original safe model envelope FIRST; then a specifically bounded
+   103	  # alternate elbow posture if the fresh target falls outside the old A3<=-.30 bound.
+   104	  # Use +13mm empirical forward target; retain A1=-1.20, A4=1.60130 and <=6mm accuracy.
+   105	  ik=fit_fresh_proxy(chain,target,REFERENCE_GOAL)
+   106	  goal=np.array(ik['goal_q'],float);err=ik['error_m']
+   107	  for alt in ik['search_results']:
+   108	   print('IK SEARCH',alt['mode'],'minimum geometric error mm',round(alt['error_m']*1000,3),
+   109	         'candidate',np.round(alt['goal_q'],5).tolist())
+   110	  if ik['mode']=='C21F_EXTENDED_A3_ENVELOPE':
+   111	   print('C21F NEW JOINT POSTURE: A3 extension beyond -.30rad; actual base shield still not fully modeled')
+   112	  if guard(goal):raise RuntimeError('fresh IK violates incident guard: '+guard(goal))
+   113	  print('FRESH IK',goal.round(6).tolist(),'proxy_error_mm',round(err*1000,3),'mode',ik['mode'])
+   114	  valid_client=node.create_client(GetStateValidity,'/check_state_validity')
+   115	  if not valid_client.wait_for_service(timeout_sec=12):raise RuntimeError('MoveIt validity service unavailable')
+   116	  checks=0;bad=[]
+   117	  def is_valid(q,grip_val,tag):
+   118	   nonlocal checks
+   119	   if guard(q):raise RuntimeError(tag+' hit conservative joint guard: '+guard(q))
+   120	   req=GetStateValidity.Request();req.group_name='arm';req.robot_state.joint_state=js(q,grip_val)
+   121	   f=valid_client.call_async(req);rclpy.spin_until_future_complete(node,f,timeout_sec=8)
+   122	   if not f.done() or f.exception():raise RuntimeError('state validity service failed at '+tag)
+   123	   checks+=1;ret=f.result()
+   124	   if not ret.valid:
+   125	    contacts=','.join(sorted({c.contact_body_1+'/'+c.contact_body_2 for c in ret.contacts})[:5])
+   126	    raise RuntimeError('MoveIt collision at '+tag+' contacts='+contacts)
+   127	  q=q0.copy();g=.04
+   128	  # Validate entire control cycle (same order as C21 runtime), not just target endpoint.
+   129	  stages=[]
+   130	  def joint(j,v,tag):
+   131	   nonlocal q,checks
+   132	   prev=q.copy();new=q.copy();new[j]=v
+   133	   n=max(2,math.ceil(abs(float(v-q[j]))/.004))
+   134	   for k in range(n+1):
+   135	    sample=prev.copy();sample[j]=prev[j]+(v-prev[j])*k/n
+   136	    is_valid(sample,g,f'{tag} A{j} {k}/{n}')
+   137	   q=new;stages.append({'group':tag,'axis':j,'goal_rad':float(v),'samples':n+1})
+   138	  is_valid(q,g,'READY')
+   139	  for j in ORDER:joint(j,float(goal[j]),'APPROACH')
+   140	  approach_checks=checks
+   141	  # Gripper contact collision with approximate bag envelope may be intentional; the original model
+   142	  # is too crude to certify finger contact. Do NOT fake a pass by disabling collisions.
+   143	  # Keep gripper at open in geometry collision checks, while conservative arm joint sweep is checked.
+   144	  for j,v in [(1,-1.185),(1,-1.170),(1,-1.050),(1,-.700),(1,-1.050),(1,-1.170),(1,-1.185),(1,-1.2)]:joint(j,v,'LIFT_AND_LOWER')
+   145	  for j in RETURN_ORDER:joint(j,float(READY[j]),'RETURN')
+   146	  print('MOVEIT FULL-CYCLE PASS',checks,'checked states; approach',approach_checks)
+   147	  print('C21N WRIST-FIRST MODEL ORDER: A0 -> A2 -> A4 -> A3 -> A1; RETRACT RETURN: A1 -> A3 -> A4 -> A2 -> A0')
+   148	  steps=[f'A {j} {goal[j]:.5f}' for j in ORDER]
+   149	  result={
+   150	   'planning_revision':'C21N_FORWARD13_WRIST_FIRST_FULL_CYCLE_V1','full_cycle_model_valid':True,'planned_utc':datetime.now(timezone.utc).isoformat(),
+   151	   'status':'OFFLINE_CANDIDATES_ONLY_NO_PHYSICAL_EXECUTION','live_ready':ready,'c21f_ik_mode':ik['mode'],'c21f_ik_search':ik['search_results'],
+   152	   'fresh_left_base_m':L.tolist(),'fresh_right_base_m':R.tolist(),'fresh_midpoint_m':mid.tolist(),'rim_yaw_deg':yaw,'delta_from_last_success_m':delta.tolist(),
+   153	   'approach_order':list(ORDER),'return_order':list(RETURN_ORDER),'wrist_first_before_descent':True,
+   154	   'c21n_forward_offset_m':float(EFFECTIVE_FORWARD_M),
+   155	   'c21n_retreat_from_legacy_m':float(RETREAT_FROM_LEGACY_M),
+   156	   'c21n_forward_unit_base':FORWARD_UNIT_BASE.tolist(),
+   157	   'c21k_correction_direction':'toward fresh camera-labeled LEFT contact (XY projection)',
+   158	   'c21k_left_offset_m':lateral_offset.tolist(),'c21k_nominal_target_m':uncorrected_target.tolist(),
+   159	   'camera_mount_calibrated':base.get('camera_mount_calibrated'),'arm_position_live':base.get('arm_position_live'),
+   160	   'candidates':[{'goal_q':goal.tolist(),'proxy_target_m':target.tolist(),'proxy_actual_m':chain.proxy(goal).tolist(),'proxy_error_m':err,'model_valid':True,'model_checks':checks,'model_only_joint_steps':steps}],
+   161	   'cycle_state_checks':checks,'approach_state_checks':approach_checks,'stages_audited':stages,
+   162	   'limitations':['C21N +13mm shortened forward target is empirical and not physically tested; inspect jaw-handle alignment before closing',
+   163	                  'C21K 15mm camera-left offset has not been tested physically; photo left may not equal camera left',
+   164	                  'physical base plate/front shield not fully modeled; C21F extended A3 pose has not been physically tested','camera/arm calibration flags false unless otherwise verified','gripper has no force sensing','bag envelope is approximate and does not prove handle capture','human confirms grip and floor support']}
+   165	  # Threshold to match legacy C20J loader, but FULL-CYCLE checks are used instead of unverifiable reuse.
+   166	  if checks<900:raise RuntimeError('insufficient sampled checks for C21B compatibility')
+   167	  (ROOT/'c21_fresh_plan.json').write_text(json.dumps(result,indent=2)+'\n')
+   168	  print('FRESH PLAN SAVED',ROOT/'c21_fresh_plan.json')
+   169	  print('NO MOTOR MOVEMENT — requires review and C21MOVE in bridge; C21GRIP separately after visual alignment')
+   170	 finally:
+===== RETARGET IMPLEMENTATION =====
+./fresh_ik_c21f.py:19:def fit_fresh_proxy(chain, target, reference_goal, error_limit=ERROR_LIMIT_M):
+./fresh_ik_c21f.py:21:    seed=np.asarray(reference_goal,dtype=float).reshape(5)
+./plan_fresh_moveit.py:56: print('C21K TARGET BEFORE',np.round(uncorrected_target,6).tolist(),
+./plan_fresh_moveit.py:58:       'CORRECTED TARGET',np.round(target,6).tolist())
+./plan_fresh_moveit.py:60: print('C21E DYNAMIC RETARGET shift_mm',round(shift_m*1000,2),
+chiew@chiew-Modern-15-B7M:~/Downloads/WeiHeng_C21N_Stable_M

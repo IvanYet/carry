@@ -1,0 +1,34 @@
+# Defaults are SAFE: no base motion, no arm motion. With both false the mission runs
+# detection + PLAN_FRESH (planning only) and stops at STOPPED_BEFORE_MOTION.
+bag_pickup_orchestrator:
+  ros__parameters:
+    allow_base_motion: false
+    allow_arm_motion: false
+    require_operator_grip_confirmation: true
+
+    # Arm mount on the robot and target bag position in base_footprint: NOT SET.
+    # Must be MEASURED on the real robot. Never copy them from the nav URDF (its arm
+    # dimensions are wrong). While unset (.nan) the base approach / base fine
+    # correction refuse; arm-only steps still run.
+    bag_in_base_x: .nan
+    bag_in_base_y: .nan
+    arm_mount_x: .nan
+    arm_mount_y: .nan
+    arm_mount_yaw: .nan
+    staging_distance: 1.0
+
+    fine_align: true
+    fine_align_xy_tol: 0.02
+    fine_align_yaw_tol: 0.0698   # 4 deg (PLAN_FRESH refuses at 8 deg)
+    fine_align_max_step: 0.15
+    fine_align_max_turn: 0.2618  # 15 deg
+    fine_align_iterations: 2
+
+    max_linear: 0.08
+    max_angular: 0.30
+    stop_distance: 0.33          # lidar range (m) that stops the slow docking moves
+
+    # File locations default to the friend's paths under $HOME (see install.sh);
+    # set active_c21n_dir, arm_tf_urdf, camera_script, detector_dir, converter_script,
+    # moveit_ws, bag_model or log_dir here only to override them.
+    start_arm_services_on_launch: true

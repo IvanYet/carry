@@ -1,0 +1,54 @@
+{
+  "status": "BOTH_CONTACTS_ESTIMATED",
+  "rgb_cloud_delta_ms": 33.78,
+  "motion_authorized": false,
+  "coordinate_frame": "arm_camera_color_optical_frame",
+  "left": {
+    "pixel": [
+      299,
+      179
+    ],
+    "xyz_camera_m": [
+      0.01655,
+      -0.01572,
+      0.325
+    ],
+    "method": "DIRECT_MEASUREMENT",
+    "depth_support_pixels": 225
+  },
+  "right": {
+    "pixel": [
+      409,
+      170
+    ],
+    "xyz_camera_m": [
+      -0.06323,
+      -0.00933,
+      0.33358
+    ],
+    "method": "PLANE_ESTIMATE",
+    "nearest_measured_pixel_distance": 27.17,
+    "depth_support_pixels": 0
+  },
+  "plane_rmse_m": 0.00108,
+  "plane_inliers": 3143,
+  "surface_normal_camera_xyz": [
+    -0.10952,
+    -0.07261,
+    -0.99133
+  ],
+  "reprojection_median_px": 0.0,
+  "rim_mode": "AUTO",
+  "auto_rim_confidence": 0.783,
+  "auto_rim_fit_error_px": 2.46,
+  "rim_points_used": [
+    [
+      0.14999999999999997,
+      0.35177927484270455
+    ],
+    [
+      0.8499999999999998,
+      0.3123421310841744
+    ]
+  ]
+}

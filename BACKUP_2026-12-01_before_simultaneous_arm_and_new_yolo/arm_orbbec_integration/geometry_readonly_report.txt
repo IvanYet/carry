@@ -1,0 +1,81 @@
+=================================================================
+ORBBEC ARM — READ-ONLY FORWARD KINEMATICS
+=================================================================
+URDF: /home/chiew/arm_orbbec_integration/model/my_arm.urdf
+Robot: my_arm
+
+TESTED CAMERA-VIEWING JOINT ANGLES (radians)
+base_joint   +0.900 WITHIN LIMITS
+joint_1      +0.000 WITHIN LIMITS
+joint_2      +0.900 WITHIN LIMITS
+joint_3      -1.500 WITHIN LIMITS
+joint_4      -0.300 WITHIN LIMITS
+
+URDF VS FIRMWARE HOME POSITION CHECK
+WARNING: joint_1 nominal H=+0.330 is outside URDF [-1.600,+0.300]
+WARNING: joint_3 nominal H=+1.490 is outside URDF [-1.540,+1.260]
+
+COMPUTING FRAME TRANSFORMS ...
+
+link_1
+  XYZ relative to base_link, metres:
+  (+0.0000, +0.0000, +0.0615)
+  Local +X direction: (+0.6216, +0.7833, +0.0000)
+  Local +Y direction: (-0.7833, +0.6216, +0.0000)
+  Local +Z direction: (+0.0000, +0.0000, +1.0000)
+
+link_2
+  XYZ relative to base_link, metres:
+  (-0.0089, +0.0071, +0.1365)
+  Local +X direction: (+0.7833, -0.6216, +0.0000)
+  Local +Y direction: (+0.6216, +0.7833, +0.0000)
+  Local +Z direction: (+0.0000, +0.0000, +1.0000)
+
+link_3
+  XYZ relative to base_link, metres:
+  (+0.0146, -0.0116, +0.3765)
+  Local +X direction: (+0.4869, +0.6136, -0.6216)
+  Local +Y direction: (+0.3864, +0.4869, +0.7833)
+  Local +Z direction: (+0.7833, -0.6216, -0.0000)
+
+link_4
+  XYZ relative to base_link, metres:
+  (+0.0956, +0.1146, +0.5645)
+  Local +X direction: (+0.3510, +0.4423, +0.8253)
+  Local +Y direction: (+0.7833, -0.6216, -0.0000)
+  Local +Z direction: (+0.5130, +0.6465, -0.5646)
+
+link_5
+  XYZ relative to base_link, metres:
+  (+0.1623, +0.1987, +0.4911)
+  Local +X direction: (+0.1038, +0.6062, +0.7885)
+  Local +Y direction: (+0.8521, -0.4631, +0.2439)
+  Local +Z direction: (+0.5130, +0.6465, -0.5646)
+
+gripper_base
+  XYZ relative to base_link, metres:
+  (+0.1623, +0.1987, +0.4911)
+  Local +X direction: (+0.1038, +0.6062, +0.7885)
+  Local +Y direction: (+0.8521, -0.4631, +0.2439)
+  Local +Z direction: (+0.5130, +0.6465, -0.5646)
+
+camera_link
+  XYZ relative to base_link, metres:
+  (+0.2114, +0.2884, +0.5145)
+  Local +X direction: (+0.3688, +0.2006, -0.9076)
+  Local +Y direction: (+0.8521, -0.4631, +0.2439)
+  Local +Z direction: (-0.3714, -0.8633, -0.3418)
+
+=================================================================
+CAMERA / GRIPPER RELATIONSHIP
+=================================================================
+Camera minus gripper_base (base axes): (+0.0491, +0.0898, +0.0234) m
+Distance between reference origins: 0.1050 m
+
+IMPORTANT:
+Camera joint XYZ and rotation are not calibrated.
+Gripper-base origin is NOT the fingertip TCP.
+Camera optical-frame alignment is not verified.
+No mesh collisions or physical movement checked.
+NO MOTOR COMMANDS SENT.
+=================================================================

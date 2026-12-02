@@ -1,0 +1,225 @@
+--- "/home/hao/Desktop/help me carry/BACKUP_2026-12-01_before_face/wei_heng_bag_pickup_orchestrator/help_me_carry_task.py"	2026-11-30 20:12:21.869626681 +0800
++++ wei_heng_bag_pickup_orchestrator/help_me_carry_task.py	2026-12-01 19:08:52.660796469 +0800
+@@ -109,6 +109,11 @@
+         nav.create_subscription(String, '/task2/follow_status', self._on_follow, 10)
+         self.say_pub = nav.create_publisher(String, '/help_me_carry/say', 10)
+         self.status_pub = nav.create_publisher(String, '/help_me_carry/state', 10)
++        # 1 Dec: yellow face (Wei Heng V3.2). Two publishers only; the face process is the subscriber.
++        self.face_expr_pub = nav.create_publisher(String, '/robot/face/expression', 10)
++        self.face_event_pub = nav.create_publisher(String, '/robot/face/task_event', 10)
++        self.face_proc = None
++        self.face_terminal_sent = False
+         self.cancel_cli = nav.create_client(CancelGoal, '/navigate_to_pose/_action/cancel_goal')
+         self.follower = None
+         self.arm_proc = None
+@@ -536,6 +541,60 @@
+     def publish_status(self, state, detail):
+         self.status_pub.publish(String(data=json.dumps({'state': state, 'detail': detail})))
+ 
++    # ---- 1 Dec: yellow face (additive; the task never depends on it)
++    def face(self, expression=None, event=None, final=False):
++        """Fire-and-forget face message; never raises. Normal messages go out from a small thread that
++        waits (max 20 s) for the face to be subscribed, so the task never waits and the first 'start'
++        is not lost while the face is still opening. final=True (complete / fail / cancel): sent right
++        now, then a 0.2 s pause so it leaves before the node shuts down; 'complete' first waits for the
++        speech queue to be empty (the last line must really have been spoken)."""
++        try:
++            if final:
++                if event and event.startswith('complete:'):
++                    self.voice.wait_quiet(30.0)
++                self.face_terminal_sent = True
++                if event:
++                    self.face_event_pub.publish(String(data=event))
++                if expression:
++                    self.face_expr_pub.publish(String(data=expression))
++                time.sleep(0.2)
++                return
++
++            def send():
++                try:
++                    end = time.monotonic() + 20.0
++                    while (self.face_event_pub.get_subscription_count() == 0 and time.monotonic() < end
++                           and self.face_proc is not None):
++                        time.sleep(0.2)
++                    if event:
++                        self.face_event_pub.publish(String(data=event))
++                    if expression:
++                        self.face_expr_pub.publish(String(data=expression))
++                except Exception:
++                    pass
++            threading.Thread(target=send, daemon=True).start()
++        except Exception as exc:
++            say('face message failed (ignored): %r' % (exc,))
++
++    def face_start(self):
++        """Start the ONE face process (face_on_mini.py -> unchanged V3.2 start_face.sh) in the desktop session."""
++        try:
++            env = dict(os.environ)
++            env.setdefault('DISPLAY', ':0')
++            self.face_proc = ManagedProcess('face', ['python3', str(TASK2 / 'face_on_mini.py')],
++                                            cwd=str(TASK2), env=env, log_dir=LOG_DIR)
++            self.face_proc.start()
++        except Exception as exc:
++            self.face_proc = None
++            say('face not started (ignored): %r' % (exc,))
++
++    def face_stop(self):
++        if self.face_proc is not None:
++            try:
++                self.face_proc.stop(timeout=5)
++            except Exception as exc:
++                say('face stop failed (ignored): %r' % (exc,))
++
+ 
+ class Voice:
+     """Speaks through the receptionist's Piper voice (robo_cup_robot/speech/mouth.py, copied
+@@ -546,6 +605,8 @@
+         import queue
+         self.q = queue.Queue()
+         self.mouth = None
++        self.pending = 0                  # 1 Dec: lines queued or being spoken (wait_quiet)
++        self._lock = threading.Lock()
+         try:
+             if str(TASK2) not in sys.path:
+                 sys.path.insert(0, str(TASK2))
+@@ -557,6 +618,8 @@
+ 
+     def say(self, text):
+         if self.mouth is not None:
++            with self._lock:
++                self.pending += 1
+             self.q.put(text)
+ 
+     def _run(self):
+@@ -566,6 +629,19 @@
+                 self.mouth.speak(text)
+             except Exception as exc:
+                 say('voice error: %r' % exc)
++            finally:
++                with self._lock:
++                    self.pending -= 1
++
++    def wait_quiet(self, timeout=30.0):
++        """1 Dec: True when every queued line has really been spoken (or after `timeout` s)."""
++        end = time.monotonic() + timeout
++        while time.monotonic() < end:
++            with self._lock:
++                if self.pending <= 0:
++                    return True
++            time.sleep(0.05)
++        return False
+ 
+ 
+ def calibrate(io, abort):
+@@ -1325,6 +1401,7 @@
+             say('arm mount: %s' % (mount if mount else 'NOT CALIBRATED (run with --calibrate)'))
+             if '--no-enroll' in args:                 # keep the existing gallery, skip ENROLL
+                 io.enroll = lambda _abort: io.GALLERY.exists()
++            io.face_start()                            # 1 Dec: yellow face on the mini screen (one process)
+             # 30 Nov (user): the bag is carried BACK TO THE START and released there (rulebook order).
+             # --release-in-place = the test order (release where picked up, then return empty)
+             flow = TaskFlow(io, mount, {'release_in_place': '--release-in-place' in args,
+@@ -1346,6 +1423,10 @@
+             except OSError:
+                 pass
+             io.arm_proc.stop(timeout=20)
++        if io.face_proc is not None:       # 1 Dec: the face must always end up asleep, then closes
++            if not io.face_terminal_sent:
++                io.face(event=('cancel:help_me_carry' if abort.is_set() else 'fail:help_me_carry'), final=True)
++            io.face_stop()
+         abort.set()
+         rclpy.shutdown(context=ctx)
+     return rc
+--- "/home/hao/Desktop/help me carry/BACKUP_2026-12-01_before_face/wei_heng_bag_pickup_orchestrator/task_flow.py"	2026-11-30 20:12:21.869626681 +0800
++++ wei_heng_bag_pickup_orchestrator/task_flow.py	2026-12-01 19:09:24.234924345 +0800
+@@ -181,6 +181,7 @@
+     def bag_face(self, near_xy, timeout): return None      # optional: (bag_xy, normal_yaw) in map
+     def bags_base(self, timeout): return []                # optional: bags (x, y) in base_footprint
+     def front_range(self): return None                     # optional: nearest LiDAR range ahead (m)
++    def face(self, expression=None, event=None, final=False): pass   # optional: yellow face messages (1 Dec)
+     def enroll(self, abort): return True                   # optional: wipe gallery + learn the operator
+     # 29 Nov: far pickup = D455 finds the POINTED bag -> drive to a look spot -> arm camera ->
+     # blind nudge -> grab. The LiDAR is mounted higher than the bag, so the old LiDAR-stop
+@@ -284,6 +285,7 @@
+                  ('APPROACH', self.s_approach), ('PICKUP', self.s_pickup),
+                  ] + ([('PLACE', self.s_place), ('RETURN', self.s_return)] if self.p.get('release_in_place')
+                        else [('RETURN', self.s_return), ('PLACE', self.s_place)])
++        self.io.face(event='start:help_me_carry')            # 1 Dec: the face wakes up (smile) for the whole task
+         try:
+             for name, fn in steps:
+                 self._check()
+@@ -297,6 +299,8 @@
+         except Exception as exc:          # a bug must still end safe
+             self._fail('internal error: %r' % exc)
+         self._carry_box(False)             # never leave the big footprint on
++        if self.state == 'DONE':           # 1 Dec: the face sleeps - only after the last line was really spoken
++            self.io.face(event=('complete:help_me_carry' if self.delivered else 'fail:help_me_carry'), final=True)
+         return self.state
+ 
+     def _fail(self, reason):
+@@ -309,6 +313,8 @@
+         # The arm keeps whatever it holds; no automatic release or re-homing.
+         self._enter('FAULT', reason)
+         self._say('fault')
++        self.io.face(event=('cancel:help_me_carry' if str(reason).startswith('stop requested')
++                            else 'fail:help_me_carry'), final=True)   # 1 Dec: after the stop and the fault line
+ 
+     # ------------------------------------------------------------ states
+     def s_arm_start(self):
+--- "/home/hao/Desktop/help me carry/BACKUP_2026-12-01_before_face/test/test_task.py"	2026-11-30 19:57:48.052864497 +0800
++++ test/test_task.py	2026-12-01 19:09:48.590427496 +0800
+@@ -649,3 +649,54 @@
+     assert t.operator_dist is not None
+     if t.operator_dist < 1.85:
+         assert getattr(io, 'drives', 0) >= 1
++
++
++# ---------------------------------------------------------------- 1 Dec: yellow face events
++class FaceIO(FakeIO):
++    """FakeIO that records the face messages together with the lines said so far."""
++    def __init__(self):
++        super().__init__()
++        self.face_log = []
++
++    def face(self, expression=None, event=None, final=False):
++        self.face_log.append((event, expression, final, len(self.said)))
++
++
++def test_face_events_start_then_complete_after_the_last_line():
++    from wei_heng_bag_pickup_orchestrator.task_flow import LINES
++    io = FaceIO()
++    t = run(io)
++    assert t.state == 'DONE' and t.delivered, t.fault
++    events = [e[0] for e in io.face_log]
++    assert events == ['start:help_me_carry', 'complete:help_me_carry']          # nothing else is ever sent
++    assert io.face_log[0][3] == 0 and not io.face_log[0][2]                      # start: before anything is said
++    assert io.face_log[1][2]                                                     # complete is the final, flushed message
++    assert io.face_log[1][3] == len(io.said)                                     # ... after the last line was said
++    assert io.said[-1] == LINES['done']
++
++
++def test_face_event_fail_on_a_fault_after_the_stop():
++    class Never(FaceIO):
++        def scene(self, timeout):
++            return dict(bags=[], ray=None, operator=None)
++    io = Never()
++    t = run(io, point_wait_s=1.0, select_standoff_m=0.0)
++    assert t.state == 'FAULT'
++    assert [e[0] for e in io.face_log] == ['start:help_me_carry', 'fail:help_me_carry']
++    assert io.face_log[-1][2]                                                    # final
++
++
++def test_face_event_cancel_on_a_stop_request():
++    import threading
++    ev = threading.Event()
++    ev.set()                                                                     # Ctrl+C already pressed
++    io = FaceIO()
++    t = TaskFlow(io, MOUNT, dict(FAST), log=lambda *_: None, abort=ev)
++    t.run()
++    assert t.state == 'FAULT' and 'stop requested' in t.fault
++    assert [e[0] for e in io.face_log] == ['start:help_me_carry', 'cancel:help_me_carry']
++
++
++def test_the_existing_fakes_need_no_face_method():
++    io = FakeIO()                                                                # no face(): the TaskIO no-op is used
++    assert run(io).state == 'DONE'

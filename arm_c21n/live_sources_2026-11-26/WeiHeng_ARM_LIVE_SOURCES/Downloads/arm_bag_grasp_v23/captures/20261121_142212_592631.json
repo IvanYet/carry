@@ -1,0 +1,6 @@
+{
+  "status": "NO_BAG_RGB",
+  "rgb_cloud_delta_ms": 14.83,
+  "motion_authorized": false,
+  "coordinate_frame": "arm_camera_color_optical_frame"
+}

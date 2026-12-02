@@ -1,0 +1,57 @@
+{
+  "project": "Wei Heng 5-axis bag-handle pick and place",
+  "working_version": "C21N",
+  "working_source": "ACTIVE_C21N/",
+  "date": "2026-11-21",
+  "reported_success": "User explicitly reported successful C21N pickup on 2026-11-21; the entire later cycle not separately verified in latest log",
+  "forward_offset_m": 0.013,
+  "left_offset_m": 0.015,
+  "detection_confidence_min": 0.88,
+  "close_gripper_target_m": 0.005,
+  "open_gripper_target_m": 0.04,
+  "ready_joint_targets_rad": [
+    1.06,
+    -0.35,
+    0.9,
+    -1.5,
+    -0.2
+  ],
+  "homed_to_ready_order": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pickup_order": [
+    0,
+    2,
+    4,
+    3,
+    1
+  ],
+  "return_order": [
+    1,
+    3,
+    4,
+    2,
+    0
+  ],
+  "grasp_joint_feedback_rad": [
+    1.0742,
+    -1.2013,
+    1.0595,
+    -0.7427,
+    1.6029
+  ],
+  "gripper_feedback_m": 0.005,
+  "source_of_truth": "ACTIVE_C21N scripts; historical folders for reference only",
+  "status": "code and recovered documentation; no physical action taken by archive generation",
+  "constraints": [
+    "Only single serial bridge may own ESP32 port",
+    "No H while bag attached or gripper closed",
+    "MoveIt collision model incomplete: gripper pads and base shield",
+    "camera_mount_calibrated/arm_position_live previously false",
+    "Plan expires after 5 min and after any H/manual axes/cycle"
+  ]
+}

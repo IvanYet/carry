@@ -1,0 +1,25 @@
+{
+  "status": "INSUFFICIENT_FACE_GEOMETRY",
+  "rgb_cloud_delta_ms": 27.11,
+  "motion_authorized": false,
+  "coordinate_frame": "arm_camera_color_optical_frame",
+  "left": null,
+  "right": null,
+  "plane_rmse_m": null,
+  "plane_inliers": 0,
+  "surface_normal_camera_xyz": null,
+  "reprojection_median_px": null,
+  "rim_mode": "AUTO",
+  "auto_rim_confidence": 0.69,
+  "auto_rim_fit_error_px": 1.08,
+  "rim_points_used": [
+    [
+      0.14999999999999997,
+      0.3074791949844873
+    ],
+    [
+      0.8499999999999999,
+      0.3025961746662361
+    ]
+  ]
+}

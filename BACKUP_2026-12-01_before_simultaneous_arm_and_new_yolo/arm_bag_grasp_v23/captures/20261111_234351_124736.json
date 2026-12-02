@@ -1,0 +1,6 @@
+{
+  "status": "MULTIPLE_BAGS_NEED_SELECTION",
+  "rgb_cloud_delta_ms": 14.73,
+  "motion_authorized": false,
+  "coordinate_frame": "arm_camera_color_optical_frame"
+}

@@ -1,0 +1,15 @@
+{
+  "package": "C21N_FORWARD13",
+  "effective_forward_m": 0.013,
+  "back_from_C21M_m": 0.02,
+  "back_from_C20J_m": 0.035,
+  "camera_left_offset_m": 0.015,
+  "motor_order": [
+    0,
+    2,
+    4,
+    3,
+    1
+  ],
+  "plan_revision": "C21N_FORWARD13_WRIST_FIRST_FULL_CYCLE_V1"
+}

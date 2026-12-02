@@ -1,0 +1,194 @@
+_Master_2026-11-22/ACTIVE_C21N$ 
+cd ~/Downloads/WeiHeng_C21N_Stable_Master_2026-11-22/ACTIVE_C21N
+
+nl -ba home_ready_gate_c21g.py | sed -n '1,215p'
+     1	#!/usr/bin/env python3
+     2	"""C20O encoder-gated autonomous return to user specified READY angles.
+     3	
+     4	Pure controller. Does NOT open serial. Only the existing bridge owns ESP32.
+     5	Uses explicitly requested homed-to-READY order: A0,A1,A2,A3,A4.
+     6	Requires OPEN gripper, stable feedback and recognized switch-home or pickup-corridor starting pose.
+     7	The home-to-READY sweep is NOT certified against the incompletely modeled base shield.
+     8	"""
+     9	import math
+    10	from sequential_gate_c20k import guard, LIMITS, FORBIDDEN_A1, FORBIDDEN_A3
+    11	
+    12	ORDER=(0,1,2,3,4)
+    13	READY=(1.060000,-0.350000,0.900000,-1.500000,-0.200000)
+    14	OPEN=.040
+    15	ARRIVAL_TOL=.008
+    16	# Switch-home values observed in C21G J2. They intentionally fall OUTSIDE
+    17	# the conservative C20J pickup workspace; do not apply that envelope here.
+    18	HOME_SWITCH_POSE=(.0491,.3000,-1.2000,1.2595,-1.5160)
+    19	HOME_TOL=(.090,.045,.070,.045,.075)
+    20	# Firmware homes A1 to +0.3000 and A3 to +1.2600, right at their upper limits.
+    21	# J2 encoder readback may vary by <0.001 rad. Accept a tiny READBACK tolerance
+    22	# only for the recognized SWITCH_HOME pose; never command past firmware limits.
+    23	HOME_READBACK_EPS=0.002
+    24	
+    25	
+    26	def physical_limit_guard(q,slack=0.0):
+    27	    if q is None or len(q)<5 or not all(math.isfinite(float(v)) for v in q[:5]):
+    28	        return 'invalid joint values'
+    29	    for j,(low,high) in enumerate(LIMITS):
+    30	        if not low-slack <= q[j] <= high+slack:
+    31	            return f'A{j} outside firmware limits'
+    32	    # Do not relax the known collision-combination guard with encoder tolerance.
+    33	    if q[1]<FORBIDDEN_A1 and q[3]<FORBIDDEN_A3:
+    34	        return 'forbidden A1/A3 physical collision combination'
+    35	    return None
+    36	
+    37	
+    38	def classify_start(q):
+    39	    is_switch_home=all(abs(q[j]-HOME_SWITCH_POSE[j])<=HOME_TOL[j] for j in range(5))
+    40	    # Only an actual recognized switch-home may use readback epsilon.
+    41	    why=physical_limit_guard(q, slack=HOME_READBACK_EPS if is_switch_home else 0.0)
+    42	    if why:raise ValueError(why)
+    43	    if is_switch_home:
+    44	        return 'SWITCH_HOME'
+    45	    if guard(q) is None:
+    46	        return 'PICKUP_CORRIDOR'
+    47	    raise ValueError('not at known homing-switch pose or safe pickup corridor')
+    48	
+    49	
+    50	def transition_guard(q,mode,slack=0.0):
+    51	    why=physical_limit_guard(q,slack)
+    52	    if why:return why
+    53	    if mode=='PICKUP_CORRIDOR':return guard(q,slack=slack)
+    54	    return None
+    55	
+    56	class HomeReadyGate:
+    57	    def __init__(self, pickup_goal):
+    58	        self.start=tuple(float(v) for v in pickup_goal)
+    59	        self.phase='IDLE'
+    60	        self.index=0
+    61	        self.stage_initial=None
+    62	        self.stage_start=None
+    63	        self.best=None
+    64	        self.last_improved=None
+    65	        self.settled=None
+    66	        self.source_poll=None
+    67	        self.speed_time=None
+    68	        self.start_time=None
+    69	        self.source_time=None
+    70	        self.ack_time=None
+    71	        assert len(self.start)==5
+    72	        self.start_mode=classify_start(self.start)
+    73	        assert not guard(READY)
+    74	        q=list(self.start)
+    75	        for joint in ORDER:
+    76	            a=q[joint]
+    77	            b=READY[joint]
+    78	            assert LIMITS[joint][0]+.025<b<LIMITS[joint][1]-.025
+    79	            for i in range(251):
+    80	                v=list(q);v[joint]=a+(b-a)*i/250
+    81	                # The uncommanded home axes can remain a few encoder counts
+    82	                # beyond nominal limits until their own stage begins.
+    83	                eps=HOME_READBACK_EPS if self.start_mode=='SWITCH_HOME' else 0.0
+    84	                assert transition_guard(v,self.start_mode,slack=eps) is None,(joint,i,v,transition_guard(v,self.start_mode,slack=eps))
+    85	            q[joint]=b
+    86	
+    87	    @property
+    88	    def active(self):
+    89	        return self.phase in ('WAIT_SOURCE','WAIT_SPEED','MOVING')
+    90	
+    91	    def _check(self,now,state,q,last_j,initial=False):
+    92	        if state!=2 or q is None or len(q)!=6 or last_j is None or now-last_j>.27:
+    93	            return 'stale or invalid homed J2 feedback'
+    94	        if not all(math.isfinite(float(v)) for v in q):return 'invalid numerical feedback'
+    95	        if abs(q[5]-OPEN)>.004:return 'gripper must be OPEN 0.040m after release'
+    96	        eps=HOME_READBACK_EPS if self.start_mode=='SWITCH_HOME' else .008
+    97	        why=transition_guard(q[:5],self.start_mode,slack=eps)
+    98	        if why:return why
+    99	        if initial:
+   100	            diffs=[abs(q[i]-self.start[i]) for i in range(5)]
+   101	            if max(diffs)>.035:return 'not at captured post-home pose; max error %.4frad'%max(diffs)
+   102	        return None
+   103	
+   104	    def request(self,now,state,q,last_j,stationary,competing):
+   105	        if self.phase!='IDLE':return [],['BLOCKED: return already started; restart bridge after checking robot']
+   106	        if competing:return [],['BLOCKED: another motion/gripper operation active']
+   107	        reason=self._check(now,state,q,last_j,True)
+   108	        if reason:return [],['BLOCKED: '+reason]
+   109	        if not stationary:return [],['BLOCKED: joint feedback not stable for 0.8s']
+   110	        self.phase='WAIT_SOURCE';self.start_time=now;self.source_poll=now
+   111	        return ['?'],['RETURN requested ('+self.start_mode+'); checking Serial authority; post-home A0 -> A1 -> A2 -> A3 -> A4']
+   112	
+   113	    def stop(self,reason):
+   114	        if not self.active:return [],['RETURN not active: '+reason]
+   115	        self.phase='ABORTED'
+   116	        return ['X'],['RETURN ABORTED: '+reason+'; X sent']
+   117	
+   118	    def on_info(self,now,line,state,q,last_j):
+   119	        if not self.active:return [],[]
+   120	        if line.startswith('F '):return self.stop('firmware fault '+line)
+   121	        if line.startswith('I control '):
+   122	            source=line[len('I control '):].split(';',1)[0].strip()
+   123	            if source!='Serial':return self.stop('firmware authority '+source)
+   124	            if self.phase=='WAIT_SOURCE':
+   125	                reason=self._check(now,state,q,last_j,True)
+   126	                if reason:return self.stop(reason)
+   127	                self.phase='WAIT_SPEED';self.speed_time=now
+   128	                return ['V 1.00'],['Serial confirmed, setting speed 1.00']
+   129	        if self.phase=='WAIT_SPEED' and line.startswith('I speed scale '):
+   130	            try:speed=float(line[len('I speed scale '):].split()[0])
+   131	            except (ValueError,IndexError):return self.stop('speed response malformed')
+   132	            if abs(speed-1)>.001:return self.stop('speed not 1.00')
+   133	            reason=self._check(now,state,q,last_j,True)
+   134	            if reason:return self.stop(reason)
+   135	            self.phase='MOVING'
+   136	            return self._next(now,q)
+   137	        return [],[]
+   138	
+   139	    def _next(self,now,q):
+   140	        while self.index<len(ORDER):
+   141	            joint=ORDER[self.index]
+   142	            target=READY[joint]
+   143	            if abs(q[joint]-target)<=ARRIVAL_TOL:
+   144	                self.index+=1
+   145	                continue
+   146	            self.stage_initial=list(q[:5])
+   147	            self.stage_start=now
+   148	            self.best=abs(q[joint]-target)
+   149	            self.last_improved=now
+   150	            self.settled=None
+   151	            return [f'A {joint} {target:.6f}'],[f'RETURN {self.index+1}/5: A{joint} -> {target:.6f}']
+   152	        self.phase='DONE'
+   153	        return ['X'],['RETURN READY COMPLETE: A0 1.060 A1 -0.350 A2 0.900 A3 -1.500 A4 -0.200; X sent; gripper OPEN']
+   154	
+   155	    def tick(self,now,state,q,last_j,source,source_at):
+   156	        if not self.active:return [],[]
+   157	        reason=self._check(now,state,q,last_j)
+   158	        if reason:return self.stop(reason)
+   159	        if self.phase=='WAIT_SOURCE' and now-self.start_time>2.0:return self.stop('control-source confirmation timeout')
+   160	        if self.phase=='WAIT_SPEED' and now-self.speed_time>2.0:return self.stop('speed acknowledgment timeout')
+   161	        if self.phase=='MOVING':
+   162	            if source!='Serial' or source_at is None or now-source_at>1.7:
+   163	                return self.stop('Serial authority changed/stale')
+   164	            joint=ORDER[self.index]
+   165	            target=READY[joint]
+   166	            for other in range(5):
+   167	                if other!=joint and abs(q[other]-self.stage_initial[other])>.028:
+   168	                    return self.stop('A%d moved unexpectedly while A%d commanded'%(other,joint))
+   169	            dist=abs(q[joint]-target)
+   170	            if dist<self.best-.002:self.best=dist;self.last_improved=now
+   171	            if abs(q[joint]-self.stage_initial[joint])>.035 and dist>abs(target-self.stage_initial[joint])+.045:
+   172	                return self.stop('A%d moving away from target'%joint)
+   173	            timeout=50. if joint==4 else 35.
+   174	            if now-self.stage_start>timeout:return self.stop('A%d stage timeout'%joint)
+   175	            if dist>.025 and now-self.last_improved>5.0:
+   176	                return self.stop('A%d no encoder progress'%joint)
+   177	            if dist<=ARRIVAL_TOL:
+   178	                if self.settled is None:self.settled=now
+   179	                elif now-self.settled>=.55:
+   180	                    self.index+=1
+   181	                    return self._next(now,q)
+   182	            else:self.settled=None
+   183	        if self.source_poll is None or now-self.source_poll>=.55:
+   184	            self.source_poll=now
+   185	            return ['?'],[]
+   186	        return [],[]
+   187	
+   188	
+chiew@chiew-Modern-15-B7M:~/Downloads/WeiHeng_C21N_Stable_Master_2026-11-22/ACTIVE_C21N$ 
+

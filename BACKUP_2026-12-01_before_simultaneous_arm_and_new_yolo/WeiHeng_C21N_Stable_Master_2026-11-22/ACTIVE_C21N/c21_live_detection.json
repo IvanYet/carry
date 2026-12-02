@@ -1,0 +1,95 @@
+{
+  "/arm_orbbec/contacts_base_readonly": {
+    "payload": {
+      "status": "BOTH_CONTACTS_MEASURED",
+      "frame": "base_link",
+      "left_camera_xyz_m": [
+        -0.05974,
+        -0.15334,
+        0.5
+      ],
+      "right_camera_xyz_m": [
+        0.03861,
+        -0.11076,
+        0.499
+      ],
+      "left_base_xyz_m": [
+        0.2334816840102154,
+        0.5288965966169322,
+        -0.10540856221915551
+      ],
+      "right_base_xyz_m": [
+        0.292383160075522,
+        0.43942840762902624,
+        -0.10265115373428207
+      ],
+      "left_method": "DIRECT_MEASUREMENT",
+      "right_method": "DIRECT_MEASUREMENT",
+      "separation_m": 0.10715,
+      "rim_confidence": 0.853,
+      "plane_rmse_m": 0.00296,
+      "rgb_cloud_delta_ms": 2.08,
+      "uses_latest_tf": true,
+      "camera_mount_calibrated": false,
+      "arm_position_live": false,
+      "motion_authorized": false
+    }
+  },
+  "/task1/arm_camera/bag_grasp_candidates": {
+    "payload": {
+      "timestamp_unix": 1796040301.687,
+      "status": "BOTH_CONTACTS_MEASURED",
+      "rgb_cloud_delta_ms": 2.08,
+      "motion_authorized": false,
+      "coordinate_frame": "arm_camera_color_optical_frame",
+      "left": {
+        "pixel": [
+          262,
+          102
+        ],
+        "xyz_camera_m": [
+          -0.05974,
+          -0.15334,
+          0.5
+        ],
+        "method": "DIRECT_MEASUREMENT",
+        "depth_support_pixels": 225
+      },
+      "right": {
+        "pixel": [
+          352,
+          141
+        ],
+        "xyz_camera_m": [
+          0.03861,
+          -0.11076,
+          0.499
+        ],
+        "method": "DIRECT_MEASUREMENT",
+        "depth_support_pixels": 221
+      },
+      "plane_rmse_m": 0.00296,
+      "plane_inliers": 1478,
+      "surface_normal_camera_xyz": [
+        -0.41288,
+        0.81661,
+        -0.40333
+      ],
+      "reprojection_median_px": 0.0,
+      "floor_normal_separation_deg": 87.3,
+      "rim_mode": "AUTO",
+      "auto_rim_confidence": 0.859,
+      "auto_rim_fit_error_px": 1.71,
+      "rim_points_used": [
+        [
+          0.14999999999999997,
+          0.20866807772320678
+        ],
+        [
+          0.8499999999999999,
+          0.5133424719767544
+        ]
+      ]
+    }
+  }
+}

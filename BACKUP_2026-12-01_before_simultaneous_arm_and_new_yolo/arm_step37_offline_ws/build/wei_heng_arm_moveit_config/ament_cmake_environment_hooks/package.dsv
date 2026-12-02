@@ -1,0 +1,4 @@
+source;share/wei_heng_arm_moveit_config/local_setup.bash
+source;share/wei_heng_arm_moveit_config/local_setup.dsv
+source;share/wei_heng_arm_moveit_config/local_setup.sh
+source;share/wei_heng_arm_moveit_config/local_setup.zsh

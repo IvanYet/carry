@@ -1,0 +1,120 @@
+chiew@chiew-Modern-15-B7M:~/Downloads$  
+echo "========== SEARCHING STEP 37 SCENE FILES =========="
+
+  \) 2>/dev/null | head -60-o \\on" \" 
+========== SEARCHING STEP 37 SCENE FILES ==========
+/home/chiew/Downloads/Step37C20C3_Protected_Pickup_Plan/plan_protected.py:24:BAG_ID='step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20C3_Protected_Pickup_Plan/plan_protected.py:25:FLOOR_ID='step37b_ground_floor'
+/home/chiew/Downloads/Step37C20C3_Protected_Pickup_Plan/deps/step37b9_plan.py:38:BAG_ID = 'step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20C3_Protected_Pickup_Plan/deps/step37b9_plan.py:39:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37C20C3_Protected_Pickup_Plan/deps/step37b9_scene.py:16:BAG_ID = 'step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20C3_Protected_Pickup_Plan/deps/step37b9_scene.py:20:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37B7_Pregrasp_Planner/step37b7_pregrasp.py:32:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37C6_Live_Start_P3/P3_from_live_J2.json:21:  "bag_scene_id": "step37b9_current_measured_bag_envelope",
+/home/chiew/Downloads/Step37C6_Live_Start_P3/plan_from_live_start.py:78:        bag_scene_id='step37b9_current_measured_bag_envelope',
+/home/chiew/Downloads/Step37B6_Geometry_Audit/step37b6_audit.py:12:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37C13_TwoJoint_Handle_Approach/check_two_joint_approach.py:61:  bid='step37b9_current_measured_bag_envelope';fid='step37b_ground_floor'
+/home/chiew/Downloads/Step37C20A_Home_To_Ready/check_ready.py:20:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37B8_Tentative_TCP/step37b8_tcp.py:38:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37B_Collision_Scene/step37b_scene.py:18:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37C15_BodyOnly_HandleContact/check_body_only_reach.py:62:  bid='step37b9_current_measured_bag_envelope';fid='step37b_ground_floor'
+/home/chiew/Downloads/Step37C15_BodyOnly_HandleContact/restore_full_envelope.py:19: bid='step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C15_BodyOnly_HandleContact/restore_full_envelope.py:20: if bid not in world or 'step37b_ground_floor' not in world:raise RuntimeError('Required bag/floor absent')
+/home/chiew/Downloads/WeiHeng_Step37B8_2026-11-18_HANDOVER/source/step37B8_tcp/step37b8_tcp.py:38:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/WeiHeng_Step37B8_2026-11-18_HANDOVER/source/step37B_scene/step37b_scene.py:18:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/WeiHeng_Step37B8_2026-11-18_HANDOVER/source/step37B6_audit/step37b6_audit.py:12:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/WeiHeng_Step37B8_2026-11-18_HANDOVER/source/step37B7_pregrasp/step37b7_pregrasp.py:32:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37B9_Current_Measured_Scene/step37b9_markers.py:165:            if o.id in ('step37b_bag_uncertainty_envelope','step37b_ground_floor'):
+/home/chiew/Downloads/Step37B9_Current_Measured_Scene/step37b9_plan.py:38:BAG_ID = 'step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37B9_Current_Measured_Scene/step37b9_plan.py:39:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37B9_Current_Measured_Scene/step37b9_scene.py:16:BAG_ID = 'step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37B9_Current_Measured_Scene/step37b9_scene.py:20:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/WeiHeng_RobotArm_Handover_2026-11-18/source/step37B_scene/step37b_scene.py:18:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/WeiHeng_RobotArm_Handover_2026-11-18/source/step37B6_audit/step37b6_audit.py:12:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/WeiHeng_RobotArm_Handover_2026-11-18/source/step37B7_pregrasp/step37b7_pregrasp.py:32:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37C20C7_Direct_Repeat_Near_Loop/check_direct.py:21:BAG_ID='step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20C7_Direct_Repeat_Near_Loop/check_direct.py:22:FLOOR_ID='step37b_ground_floor'
+/home/chiew/Downloads/Step37C20C7_Direct_Repeat_Near_Loop/deps/step37b9_plan.py:38:BAG_ID = 'step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20C7_Direct_Repeat_Near_Loop/deps/step37b9_plan.py:39:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37C10_Bag_Rim_Approach/plan_to_bag_staging.py:19:BODY_ID='step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C10_Bag_Rim_Approach/plan_to_bag_staging.py:21:FLOOR_ID='step37b_ground_floor'
+/home/chiew/Downloads/Step37C20C11_READY_To_Loop_Corrected/deps/step37b9_plan.py:38:BAG_ID = 'step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20C11_READY_To_Loop_Corrected/deps/step37b9_plan.py:39:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37C20C11_READY_To_Loop_Corrected/deps/step37b9_scene.py:16:BAG_ID = 'step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20C11_READY_To_Loop_Corrected/deps/step37b9_scene.py:20:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37C20C11_READY_To_Loop_Corrected/check_direct_corrected.py:15:BODY_ID='step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20C11_READY_To_Loop_Corrected/check_direct_corrected.py:17:FLOOR_ID='step37b_ground_floor'
+/home/chiew/Downloads/Step37C14_Direct_Handle_Intercept/check_two_joint_approach.py:61:  bid='step37b9_current_measured_bag_envelope';fid='step37b_ground_floor'
+/home/chiew/Downloads/Step37C20E_Empirical_3cm_Offset/deps/step37b9_plan.py:38:BAG_ID = 'step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20E_Empirical_3cm_Offset/deps/step37b9_plan.py:39:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37C20E_Empirical_3cm_Offset/deps/step37b9_scene.py:16:BAG_ID = 'step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20E_Empirical_3cm_Offset/deps/step37b9_scene.py:20:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37C20E_Empirical_3cm_Offset/check_empirical_offset.py:15:BODY_ID='step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20E_Empirical_3cm_Offset/check_empirical_offset.py:17:FLOOR_ID='step37b_ground_floor'
+/home/chiew/Downloads/Step37C20C9_Fresh_Scan_Direct_Loop/plan_direct_fresh.py:15:BODY_ID='step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20C9_Fresh_Scan_Direct_Loop/plan_direct_fresh.py:17:FLOOR_ID='step37b_ground_floor'
+/home/chiew/Downloads/Step37C20C9_Fresh_Scan_Direct_Loop/deps/step37b9_plan.py:38:BAG_ID = 'step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20C9_Fresh_Scan_Direct_Loop/deps/step37b9_plan.py:39:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37C20C9_Fresh_Scan_Direct_Loop/deps/step37b9_scene.py:16:BAG_ID = 'step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20C9_Fresh_Scan_Direct_Loop/deps/step37b9_scene.py:20:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37C20F_Near_Loop_18mm_Forward/check_increment.py:19:BODY_ID='step37b9_current_measured_bag_envelope';FLOOR_ID='step37b_ground_floor'
+/home/chiew/Downloads/Step37C20C5_A1_Controlled_Descent/check_a1.py:13:BAG_ID='step37b9_current_measured_bag_envelope';FLOOR_ID='step37b_ground_floor'
+/home/chiew/Downloads/Step37C20C5_A1_Controlled_Descent/deps/step37b9_plan.py:38:BAG_ID = 'step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20C5_A1_Controlled_Descent/deps/step37b9_plan.py:39:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37C20C5_A1_Controlled_Descent/deps/step37b9_scene.py:16:BAG_ID = 'step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20C5_A1_Controlled_Descent/deps/step37b9_scene.py:20:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37C8_Continue_1s/segment_c8.py:38:    if doc.get('source_sha256') != sha(plan['path']) or doc.get('checked_indices') != idx or doc.get('scene_id')!='step37b9_current_measured_bag_envelope' or doc.get('success') is not True:
+/home/chiew/Downloads/Step37C8_Continue_1s/collision_pass.json:4:  "scene_id": "step37b9_current_measured_bag_envelope",
+/home/chiew/Downloads/Step37C8_Continue_1s/preflight_c8.py:31:    receipt={'success':True,'source_sha256':sha(args.file),'scene_id':'step37b9_current_measured_bag_envelope',
+/home/chiew/Downloads/Step37C20C1_FreshBag_ExteriorPlan/plan_fresh_bag.py:19:BODY_ID='step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20C1_FreshBag_ExteriorPlan/plan_fresh_bag.py:21:FLOOR_ID='step37b_ground_floor'
+/home/chiew/Downloads/Step37C20C1_FreshBag_ExteriorPlan/deps/step37b9_plan.py:38:BAG_ID = 'step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20C1_FreshBag_ExteriorPlan/deps/step37b9_plan.py:39:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37C20C1_FreshBag_ExteriorPlan/deps/step37b9_scene.py:16:BAG_ID = 'step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20C1_FreshBag_ExteriorPlan/deps/step37b9_scene.py:20:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37C16_Handle_Descent/check_descent.py:49:  world={o.id:o for o in sc.world.collision_objects};bid='step37b9_current_measured_bag_envelope';fid='step37b_ground_floor'
+/home/chiew/Downloads/Step37C7_First_Coordinated_Microtest/microtest_core.py:22:    if raw.get('bag_scene_id') != 'step37b9_current_measured_bag_envelope':
+/home/chiew/Downloads/Step37C20D_Real_Grasp_Calibration/deps/step37b9_plan.py:38:BAG_ID = 'step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20D_Real_Grasp_Calibration/deps/step37b9_plan.py:39:FLOOR_ID = 'step37b_ground_floor'
+/home/chiew/Downloads/Step37C20G_READY_To_Corrected_Loop/check_ready.py:20:BODY_ID='step37b9_current_measured_bag_envelope';FLOOR_ID='step37b_ground_floor'
+/home/chiew/Downloads/Step37C19_Carry_Lift/check_carry.py:13:BAG_ID='step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C19_Carry_Lift/check_carry.py:14:FLOOR_ID='step37b_ground_floor'
+/home/chiew/Downloads/Step37C17_Reverse_Raise_Descend/check_corrected.py:50:  world={o.id:o for o in sc.world.collision_objects};bid='step37b9_current_measured_bag_envelope';fid='step37b_ground_floor'
+/home/chiew/Downloads/Step37C20C2_OneLeap_To_Handle/plan_empirical.py:17:BAG='step37b9_current_measured_bag_envelope'; FLOOR='step37b_ground_floor'; OLD_BAG='step37b_bag_uncertainty_envelope'
+/home/chiew/Downloads/Step37C20C2_OneLeap_To_Handle/deps/step37b9_plan.py:38:BAG_ID = 'step37b9_current_measured_bag_envelope'
+/home/chiew/Downloads/Step37C20C2_OneLeap_To_Handle/deps/step37b9_plan.py:39:FLOOR_ID = 'step37b_ground_floor'
+
+========== POSSIBLE SCENE BUILDERS ==========
+/home/chiew/Downloads/Step37C20C3_Protected_Pickup_Plan/deps/step37b9_plan.py
+/home/chiew/Downloads/Step37C20C3_Protected_Pickup_Plan/deps/step37b9_scene.py
+/home/chiew/Downloads/Step37B7_Pregrasp_Planner/step37b7_pregrasp.py
+/home/chiew/Downloads/Step37B6_Geometry_Audit/step37b6_audit.py
+/home/chiew/Downloads/Step37B10_Alternate_Waypoints/step37b10_compare_paths.py
+/home/chiew/Downloads/Step37B8_Tentative_TCP/step37b8_tcp.py
+/home/chiew/Downloads/Step37B_Collision_Scene/step37b_scene.py
+/home/chiew/Downloads/WeiHeng_Step37B8_2026-11-18_HANDOVER/source/step37B8_tcp/step37b8_tcp.py
+/home/chiew/Downloads/WeiHeng_Step37B8_2026-11-18_HANDOVER/source/step37B_scene/step37b_scene.py
+/home/chiew/Downloads/WeiHeng_Step37B8_2026-11-18_HANDOVER/source/step37B6_audit/step37b6_audit.py
+/home/chiew/Downloads/WeiHeng_Step37B8_2026-11-18_HANDOVER/source/step37B7_pregrasp/step37b7_pregrasp.py
+/home/chiew/Downloads/Step37B9_Current_Measured_Scene/step37b9_markers.py
+/home/chiew/Downloads/Step37B9_Current_Measured_Scene/step37b9_plan.py
+/home/chiew/Downloads/Step37B9_Current_Measured_Scene/step37b9_scene.py
+/home/chiew/Downloads/WeiHeng_RobotArm_Handover_2026-11-18/source/step37B_scene/step37b_scene.py
+/home/chiew/Downloads/WeiHeng_RobotArm_Handover_2026-11-18/source/step37B6_audit/step37b6_audit.py
+/home/chiew/Downloads/WeiHeng_RobotArm_Handover_2026-11-18/source/step37B7_pregrasp/step37b7_pregrasp.py
+/home/chiew/Downloads/Step37C20C7_Direct_Repeat_Near_Loop/deps/step37b9_plan.py
+/home/chiew/Downloads/Step37C20C11_READY_To_Loop_Corrected/deps/step37b9_plan.py
+/home/chiew/Downloads/Step37C20C11_READY_To_Loop_Corrected/deps/step37b9_scene.py
+/home/chiew/Downloads/Step37C20E_Empirical_3cm_Offset/deps/step37b9_plan.py
+/home/chiew/Downloads/Step37C20E_Empirical_3cm_Offset/deps/step37b9_scene.py
+/home/chiew/Downloads/Step37C20C9_Fresh_Scan_Direct_Loop/deps/step37b9_plan.py
+/home/chiew/Downloads/Step37C20C9_Fresh_Scan_Direct_Loop/deps/step37b9_scene.py
+/home/chiew/Downloads/Step37C20C5_A1_Controlled_Descent/deps/step37b9_plan.py
+/home/chiew/Downloads/Step37C20C5_A1_Controlled_Descent/deps/step37b9_scene.py
+/home/chiew/Downloads/Step37C20C1_FreshBag_ExteriorPlan/deps/step37b9_plan.py
+/home/chiew/Downloads/Step37C20C1_FreshBag_ExteriorPlan/deps/step37b9_scene.py
+/home/chiew/Downloads/Step37C20D_Real_Grasp_Calibration/deps/step37b9_plan.py
+/home/chiew/Downloads/Step37C20C2_OneLeap_To_Handle/deps/step37b9_plan.py
+/home/chiew/Downloads/Step37C20C2_OneLeap_To_Handle/deps/step37b9_scene.py
+/home/chiew/Downloads/Step37B8C_Observed_vs_Estimated/step37b8c_review.py
+chiew@chiew-Modern-15-B7M:~/Downloa

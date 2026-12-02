@@ -1,0 +1,220 @@
+00
+[J] J 2 1.0513 -0.3497 0.9003 -1.5005 -0.2027 0.0400
+[J] J 2 1.0513 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[J] J 2 1.0513 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+C[J] J 2 1.0513 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[J] J 2 1.0513 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+21[J] J 2 1.0513 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+MO[J] J 2 1.0513 -0.3497 0.9003 -1.5005 -0.2027 0.0400
+VE[J] J 2 1.0513 -0.3497 0.9003 -1.5005 -0.2027 0.0400
+
+[C21C -> ESP32] ?
+[C21C] CAUTION: camera mount/live arm flags FALSE; user must verify physical clearance
+[C21C] [C21N] ACTIVE +13mm FORWARD / LEFT 15mm; plan revision C21N_FORWARD13_WRIST_FIRST_FULL_CYCLE_V1
+[C21C] LOADED NEW camera measurement [0.308088073089977, 0.5458144212680597, -0.12148860974741893]
+[C21C] FRESH IK [1.080535, -1.2, 0.778436, -0.18, 1.6013]
+[C21C] MOVEIT full-cycle checked states 2336
+[C21C] C21 START accepted; verifying Serial control; FRESH camera plan loaded for this run
+[ESP32] I control Serial; CAN online; RC age 0ms; ROS age 0ms (ROS prefix N, manual prefix P)
+[C21 -> ESP32] V 1.00
+[C21] Serial confirmed. Setting speed scale 1.00.
+[ESP32] I mux 0x70, motors on, speed scale 1.00, ready
+[ESP32] I 0 base_joint ENA14 DIR13 PUL12 SW40(open) mux0 dir+1 enc+1 ratio 3.75 limits 0.02..2.65 home yes drv hold q=1.051 backoff 0.05
+[ESP32] I 1 joint_1    ENA11 DIR10 PUL9 SW41(open) mux1 dir-1 enc+1 ratio 40.00 limits -1.60..0.30 home yes drv hold q=-0.350 backoff 0.10
+[ESP32] I 2 joint_2    ENA8 DIR18 PUL17 SW42(open) mux2 dir-1 enc-1 ratio 40.00 limits -1.23..1.60 home yes drv hold q=0.900 backoff 0.05
+[ESP32] I 3 joint_3    ENA16 DIR15 PUL7 SW2(open) mux3 dir+1 enc+1 ratio 20.00 limits -1.54..1.26 home yes drv hold q=-1.501 backoff 0.05
+[ESP32] I 4 joint_4    ENA6 DIR5 PUL4 SW1(open) mux4 dir+1 enc+1 ratio 20.00 limits -1.55..3.14 home yes drv released q=-0.203 backoff 0.05
+[ESP32] I gripper: active, 0.0400 m (servo 2200..800 us)
+[ESP32] I speed scale 1.00
+[C21 -> ESP32] A 0 1.080535
+[C21] APPROACH 1/5: A 0 1.080535
+[ESP32] I base_joint -> 1.081 rad
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[C21 -> ESP32] ?
+[ESP32] I control Serial; CAN online; RC age 0ms; ROS age 0ms (ROS prefix N, manual prefix P)
+[ESP32] I mux 0x70, motors on, speed scale 1.00, ready
+[ESP32] I 0 base_joint ENA14 DIR13 PUL12 SW40(open) mux0 dir+1 enc+1 ratio 3.75 limits 0.02..2.65 home yes drv hold q=1.073 backoff 0.05
+[ESP32] I 1 joint_1    ENA11 DIR10 PUL9 SW41(open) mux1 dir-1 enc+1 ratio 40.00 limits -1.60..0.30 home yes drv hold q=-0.350 backoff 0.10
+[ESP32] I 2 joint_2    ENA8 DIR18 PUL17 SW42(open) mux2 dir-1 enc-1 ratio 40.00 limits -1.23..1.60 home yes drv hold q=0.900 backoff 0.05
+[ESP32] I 3 joint_3    ENA16 DIR15 PUL7 SW2(open) mux3 dir+1 enc+1 ratio 20.00 limits -1.54..1.26 home yes drv hold q=-1.500 backoff 0.05
+[ESP32] I 4 joint_4    ENA6 DIR5 PUL4 SW1(open) mux4 dir+1 enc+1 ratio 20.00 limits -1.55..3.14 home yes drv released q=-0.203 backoff 0.05
+[ESP32] I gripper: active, 0.0400 m (servo 2200..800 us)
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[C21 -> ESP32] ?
+[ESP32] I control Serial; CAN online; RC age 0ms; ROS age 0ms (ROS prefix N, manual prefix P)
+[ESP32] I mux 0x70, motors on, speed scale 1.00, ready
+[ESP32] I 0 base_joint ENA14 DIR13 PUL12 SW40(open) mux0 dir+1 enc+1 ratio 3.75 limits 0.02..2.65 home yes drv hold q=1.072 backoff 0.05
+[ESP32] I 1 joint_1    ENA11 DIR10 PUL9 SW41(open) mux1 dir-1 enc+1 ratio 40.00 limits -1.60..0.30 home yes drv hold q=-0.350 backoff 0.10
+[ESP32] I 2 joint_2    ENA8 DIR18 PUL17 SW42(open) mux2 dir-1 enc-1 ratio 40.00 limits -1.23..1.60 home yes drv hold q=0.900 backoff 0.05
+[ESP32] I 3 joint_3    ENA16 DIR15 PUL7 SW2(open) mux3 dir+1 enc+1 ratio 20.00 limits -1.54..1.26 home yes drv hold q=-1.501 backoff 0.05
+[ESP32] I 4 joint_4    ENA6 DIR5 PUL4 SW1(open) mux4 dir+1 enc+1 ratio 20.00 limits -1.55..3.14 home yes drv released q=-0.203 backoff 0.05
+[ESP32] I gripper: active, 0.0400 m (servo 2200..800 us)
+[J] J 2 1.0722 -0.3497 0.9003 -1.5005 -0.2027 0.0400
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[C21 -> ESP32] ?
+[ESP32] I control Serial; CAN online; RC age 0ms; ROS age 0ms (ROS prefix N, manual prefix P)
+[ESP32] I mux 0x70, motors on, speed scale 1.00, ready
+[ESP32] I 0 base_joint ENA14 DIR13 PUL12 SW40(open) mux0 dir+1 enc+1 ratio 3.75 limits 0.02..2.65 home yes drv hold q=1.072 backoff 0.05
+[ESP32] I 1 joint_1    ENA11 DIR10 PUL9 SW41(open) mux1 dir-1 enc+1 ratio 40.00 limits -1.60..0.30 home yes drv hold q=-0.350 backoff 0.10
+[ESP32] I 2 joint_2    ENA8 DIR18 PUL17 SW42(open) mux2 dir-1 enc-1 ratio 40.00 limits -1.23..1.60 home yes drv hold q=0.900 backoff 0.05
+[ESP32] I 3 joint_3    ENA16 DIR15 PUL7 SW2(open) mux3 dir+1 enc+1 ratio 20.00 limits -1.54..1.26 home yes drv hold q=-1.500 backoff 0.05
+[ESP32] I 4 joint_4    ENA6 DIR5 PUL4 SW1(open) mux4 dir+1 enc+1 ratio 20.00 limits -1.55..3.14 home yes drv released q=-0.203 backoff 0.05
+[ESP32] I gripper: active, 0.0400 m (servo 2200..800 us)
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[C21 -> ESP32] ?
+[ESP32] I control Serial; CAN online; RC age 0ms; ROS age 0ms (ROS prefix N, manual prefix P)
+[ESP32] I mux 0x70, motors on, speed scale 1.00, ready
+[ESP32] I 0 base_joint ENA14 DIR13 PUL12 SW40(open) mux0 dir+1 enc+1 ratio 3.75 limits 0.02..2.65 home yes drv hold q=1.072 backoff 0.05
+[ESP32] I 1 joint_1    ENA11 DIR10 PUL9 SW41(open) mux1 dir-1 enc+1 ratio 40.00 limits -1.60..0.30 home yes drv hold q=-0.350 backoff 0.10
+[ESP32] I 2 joint_2    ENA8 DIR18 PUL17 SW42(open) mux2 dir-1 enc-1 ratio 40.00 limits -1.23..1.60 home yes drv hold q=0.900 backoff 0.05
+[ESP32] I 3 joint_3    ENA16 DIR15 PUL7 SW2(open) mux3 dir+1 enc+1 ratio 20.00 limits -1.54..1.26 home yes drv hold q=-1.500 backoff 0.05
+[ESP32] I 4 joint_4    ENA6 DIR5 PUL4 SW1(open) mux4 dir+1 enc+1 ratio 20.00 limits -1.55..3.14 home yes drv released q=-0.203 backoff 0.05
+[ESP32] I gripper: active, 0.0400 m (servo 2200..800 us)
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[C21 -> ESP32] ?
+[ESP32] I control Serial; CAN online; RC age 0ms; ROS age 0ms (ROS prefix N, manual prefix P)
+[ESP32] I mux 0x70, motors on, speed scale 1.00, ready
+[ESP32] I 0 base_joint ENA14 DIR13 PUL12 SW40(open) mux0 dir+1 enc+1 ratio 3.75 limits 0.02..2.65 home yes drv hold q=1.072 backoff 0.05
+[ESP32] I 1 joint_1    ENA11 DIR10 PUL9 SW41(open) mux1 dir-1 enc+1 ratio 40.00 limits -1.60..0.30 home yes drv hold q=-0.350 backoff 0.10
+[ESP32] I 2 joint_2    ENA8 DIR18 PUL17 SW42(open) mux2 dir-1 enc-1 ratio 40.00 limits -1.23..1.60 home yes drv hold q=0.900 backoff 0.05
+[ESP32] I 3 joint_3    ENA16 DIR15 PUL7 SW2(open) mux3 dir+1 enc+1 ratio 20.00 limits -1.54..1.26 home yes drv hold q=-1.501 backoff 0.05
+[ESP32] I 4 joint_4    ENA6 DIR5 PUL4 SW1(open) mux4 dir+1 enc+1 ratio 20.00 limits -1.55..3.14 home yes drv released q=-0.203 backoff 0.05
+[ESP32] I gripper: active, 0.0400 m (servo 2200..800 us)
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[J] J 2 1.0722 -0.3497 0.9003 -1.5005 -0.2027 0.0400
+[C21 -> ESP32] ?
+[ESP32] I control Serial; CAN online; RC age 0ms; ROS age 0ms (ROS prefix N, manual prefix P)
+[ESP32] I mux 0x70, motors on, speed scale 1.00, ready
+[ESP32] I 0 base_joint ENA14 DIR13 PUL12 SW40(open) mux0 dir+1 enc+1 ratio 3.75 limits 0.02..2.65 home yes drv hold q=1.072 backoff 0.05
+[ESP32] I 1 joint_1    ENA11 DIR10 PUL9 SW41(open) mux1 dir-1 enc+1 ratio 40.00 limits -1.60..0.30 home yes drv hold q=-0.350 backoff 0.10
+[ESP32] I 2 joint_2    ENA8 DIR18 PUL17 SW42(open) mux2 dir-1 enc-1 ratio 40.00 limits -1.23..1.60 home yes drv hold q=0.900 backoff 0.05
+[ESP32] I 3 joint_3    ENA16 DIR15 PUL7 SW2(open) mux3 dir+1 enc+1 ratio 20.00 limits -1.54..1.26 home yes drv hold q=-1.501 backoff 0.05
+[ESP32] I 4 joint_4    ENA6 DIR5 PUL4 SW1(open) mux4 dir+1 enc+1 ratio 20.00 limits -1.55..3.14 home yes drv released q=-0.203 backoff 0.05
+[ESP32] I gripper: active, 0.0400 m (servo 2200..800 us)
+[J] J 2 1.0722 -0.3497 0.9003 -1.5005 -0.2027 0.0400
+[C21 -> ESP32] ?
+[ESP32] I control Serial; CAN online; RC age 0ms; ROS age 0ms (ROS prefix N, manual prefix P)
+[ESP32] I mux 0x70, motors on, speed scale 1.00, ready
+[ESP32] I 0 base_joint ENA14 DIR13 PUL12 SW40(open) mux0 dir+1 enc+1 ratio 3.75 limits 0.02..2.65 home yes drv hold q=1.072 backoff 0.05
+[ESP32] I 1 joint_1    ENA11 DIR10 PUL9 SW41(open) mux1 dir-1 enc+1 ratio 40.00 limits -1.60..0.30 home yes drv hold q=-0.350 backoff 0.10
+[ESP32] I 2 joint_2    ENA8 DIR18 PUL17 SW42(open) mux2 dir-1 enc-1 ratio 40.00 limits -1.23..1.60 home yes drv hold q=0.900 backoff 0.05
+[ESP32] I 3 joint_3    ENA16 DIR15 PUL7 SW2(open) mux3 dir+1 enc+1 ratio 20.00 limits -1.54..1.26 home yes drv hold q=-1.501 backoff 0.05
+[ESP32] I 4 joint_4    ENA6 DIR5 PUL4 SW1(open) mux4 dir+1 enc+1 ratio 20.00 limits -1.55..3.14 home yes drv released q=-0.203 backoff 0.05
+[ESP32] I gripper: active, 0.0400 m (servo 2200..800 us)
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[C21 -> ESP32] ?
+[ESP32] I control Serial; CAN online; RC age 0ms; ROS age 0ms (ROS prefix N, manual prefix P)
+[ESP32] I mux 0x70, motors on, speed scale 1.00, ready
+[ESP32] I 0 base_joint ENA14 DIR13 PUL12 SW40(open) mux0 dir+1 enc+1 ratio 3.75 limits 0.02..2.65 home yes drv hold q=1.072 backoff 0.05
+[ESP32] I 1 joint_1    ENA11 DIR10 PUL9 SW41(open) mux1 dir-1 enc+1 ratio 40.00 limits -1.60..0.30 home yes drv hold q=-0.350 backoff 0.10
+[ESP32] I 2 joint_2    ENA8 DIR18 PUL17 SW42(open) mux2 dir-1 enc-1 ratio 40.00 limits -1.23..1.60 home yes drv hold q=0.900 backoff 0.05
+[ESP32] I 3 joint_3    ENA16 DIR15 PUL7 SW2(open) mux3 dir+1 enc+1 ratio 20.00 limits -1.54..1.26 home yes drv hold q=-1.501 backoff 0.05
+[ESP32] I 4 joint_4    ENA6 DIR5 PUL4 SW1(open) mux4 dir+1 enc+1 ratio 20.00 limits -1.55..3.14 home yes drv released q=-0.203 backoff 0.05
+[ESP32] I gripper: active, 0.0400 m (servo 2200..800 us)
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[C21 -> ESP32] ?
+[ESP32] I control Serial; CAN online; RC age 0ms; ROS age 0ms (ROS prefix N, manual prefix P)
+[ESP32] I mux 0x70, motors on, speed scale 1.00, ready
+[ESP32] I 0 base_joint ENA14 DIR13 PUL12 SW40(open) mux0 dir+1 enc+1 ratio 3.75 limits 0.02..2.65 home yes drv hold q=1.072 backoff 0.05
+[ESP32] I 1 joint_1    ENA11 DIR10 PUL9 SW41(open) mux1 dir-1 enc+1 ratio 40.00 limits -1.60..0.30 home yes drv hold q=-0.350 backoff 0.10
+[ESP32] I 2 joint_2    ENA8 DIR18 PUL17 SW42(open) mux2 dir-1 enc-1 ratio 40.00 limits -1.23..1.60 home yes drv hold q=0.900 backoff 0.05
+[ESP32] I 3 joint_3    ENA16 DIR15 PUL7 SW2(open) mux3 dir+1 enc+1 ratio 20.00 limits -1.54..1.26 home yes drv hold q=-1.501 backoff 0.05
+[ESP32] I 4 joint_4    ENA6 DIR5 PUL4 SW1(open) mux4 dir+1 enc+1 ratio 20.00 limits -1.55..3.14 home yes drv released q=-0.203 backoff 0.05
+[ESP32] I gripper: active, 0.0400 m (servo 2200..800 us)
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[C21 -> ESP32] ?
+[ESP32] I control Serial; CAN online; RC age 0ms; ROS age 0ms (ROS prefix N, manual prefix P)
+[ESP32] I mux 0x70, motors on, speed scale 1.00, ready
+[ESP32] I 0 base_joint ENA14 DIR13 PUL12 SW40(open) mux0 dir+1 enc+1 ratio 3.75 limits 0.02..2.65 home yes drv hold q=1.072 backoff 0.05
+[ESP32] I 1 joint_1    ENA11 DIR10 PUL9 SW41(open) mux1 dir-1 enc+1 ratio 40.00 limits -1.60..0.30 home yes drv hold q=-0.350 backoff 0.10
+[ESP32] I 2 joint_2    ENA8 DIR18 PUL17 SW42(open) mux2 dir-1 enc-1 ratio 40.00 limits -1.23..1.60 home yes drv hold q=0.900 backoff 0.05
+[ESP32] I 3 joint_3    ENA16 DIR15 PUL7 SW2(open) mux3 dir+1 enc+1 ratio 20.00 limits -1.54..1.26 home yes drv hold q=-1.500 backoff 0.05
+[ESP32] I 4 joint_4    ENA6 DIR5 PUL4 SW1(open) mux4 dir+1 enc+1 ratio 20.00 limits -1.55..3.14 home yes drv released q=-0.203 backoff 0.05
+[ESP32] I gripper: active, 0.0400 m (servo 2200..800 us)
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[J] J 2 1.0722 -0.3497 0.9003 -1.5005 -0.2027 0.0400
+[C21 -> ESP32] ?
+[ESP32] I control Serial; CAN online; RC age 0ms; ROS age 0ms (ROS prefix N, manual prefix P)
+[ESP32] I mux 0x70, motors on, speed scale 1.00, ready
+[ESP32] I 0 base_joint ENA14 DIR13 PUL12 SW40(open) mux0 dir+1 enc+1 ratio 3.75 limits 0.02..2.65 home yes drv hold q=1.072 backoff 0.05
+[ESP32] I 1 joint_1    ENA11 DIR10 PUL9 SW41(open) mux1 dir-1 enc+1 ratio 40.00 limits -1.60..0.30 home yes drv hold q=-0.350 backoff 0.10
+[ESP32] I 2 joint_2    ENA8 DIR18 PUL17 SW42(open) mux2 dir-1 enc-1 ratio 40.00 limits -1.23..1.60 home yes drv hold q=0.900 backoff 0.05
+[ESP32] I 3 joint_3    ENA16 DIR15 PUL7 SW2(open) mux3 dir+1 enc+1 ratio 20.00 limits -1.54..1.26 home yes drv hold q=-1.501 backoff 0.05
+[ESP32] I 4 joint_4    ENA6 DIR5 PUL4 SW1(open) mux4 dir+1 enc+1 ratio 20.00 limits -1.55..3.14 home yes drv released q=-0.203 backoff 0.05
+[ESP32] I gripper: active, 0.0400 m (servo 2200..800 us)
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[C21 -> ESP32] ?
+[ESP32] I control Serial; CAN online; RC age 0ms; ROS age 0ms (ROS prefix N, manual prefix P)
+[ESP32] I mux 0x70, motors on, speed scale 1.00, ready
+[ESP32] I 0 base_joint ENA14 DIR13 PUL12 SW40(open) mux0 dir+1 enc+1 ratio 3.75 limits 0.02..2.65 home yes drv hold q=1.072 backoff 0.05
+[ESP32] I 1 joint_1    ENA11 DIR10 PUL9 SW41(open) mux1 dir-1 enc+1 ratio 40.00 limits -1.60..0.30 home yes drv hold q=-0.350 backoff 0.10
+[ESP32] I 2 joint_2    ENA8 DIR18 PUL17 SW42(open) mux2 dir-1 enc-1 ratio 40.00 limits -1.23..1.60 home yes drv hold q=0.900 backoff 0.05
+[ESP32] I 3 joint_3    ENA16 DIR15 PUL7 SW2(open) mux3 dir+1 enc+1 ratio 20.00 limits -1.54..1.26 home yes drv hold q=-1.500 backoff 0.05
+[ESP32] I 4 joint_4    ENA6 DIR5 PUL4 SW1(open) mux4 dir+1 enc+1 ratio 20.00 limits -1.55..3.14 home yes drv released q=-0.203 backoff 0.05
+[ESP32] I gripper: active, 0.0400 m (servo 2200..800 us)
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[J] J 2 1.0722 -0.3497 0.9003 -1.5005 -0.2027 0.0400
+[C21 -> ESP32] ?
+[ESP32] I control Serial; CAN online; RC age 0ms; ROS age 0ms (ROS prefix N, manual prefix P)
+[ESP32] I mux 0x70, motors on, speed scale 1.00, ready
+[ESP32] I 0 base_joint ENA14 DIR13 PUL12 SW40(open) mux0 dir+1 enc+1 ratio 3.75 limits 0.02..2.65 home yes drv hold q=1.072 backoff 0.05
+[ESP32] I 1 joint_1    ENA11 DIR10 PUL9 SW41(open) mux1 dir-1 enc+1 ratio 40.00 limits -1.60..0.30 home yes drv hold q=-0.350 backoff 0.10
+[ESP32] I 2 joint_2    ENA8 DIR18 PUL17 SW42(open) mux2 dir-1 enc-1 ratio 40.00 limits -1.23..1.60 home yes drv hold q=0.900 backoff 0.05
+[ESP32] I 3 joint_3    ENA16 DIR15 PUL7 SW2(open) mux3 dir+1 enc+1 ratio 20.00 limits -1.54..1.26 home yes drv hold q=-1.501 backoff 0.05
+[ESP32] I 4 joint_4    ENA6 DIR5 PUL4 SW1(open) mux4 dir+1 enc+1 ratio 20.00 limits -1.55..3.14 home yes drv released q=-0.203 backoff 0.05
+[ESP32] I gripper: active, 0.0400 m (servo 2200..800 us)
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[C21 -> ESP32] ?
+[ESP32] I control Serial; CAN online; RC age 0ms; ROS age 0ms (ROS prefix N, manual prefix P)
+[ESP32] I mux 0x70, motors on, speed scale 1.00, ready
+[ESP32] I 0 base_joint ENA14 DIR13 PUL12 SW40(open) mux0 dir+1 enc+1 ratio 3.75 limits 0.02..2.65 home yes drv hold q=1.072 backoff 0.05
+[ESP32] I 1 joint_1    ENA11 DIR10 PUL9 SW41(open) mux1 dir-1 enc+1 ratio 40.00 limits -1.60..0.30 home yes drv hold q=-0.350 backoff 0.10
+[ESP32] I 2 joint_2    ENA8 DIR18 PUL17 SW42(open) mux2 dir-1 enc-1 ratio 40.00 limits -1.23..1.60 home yes drv hold q=0.900 backoff 0.05
+[ESP32] I 3 joint_3    ENA16 DIR15 PUL7 SW2(open) mux3 dir+1 enc+1 ratio 20.00 limits -1.54..1.26 home yes drv hold q=-1.501 backoff 0.05
+[ESP32] I 4 joint_4    ENA6 DIR5 PUL4 SW1(open) mux4 dir+1 enc+1 ratio 20.00 limits -1.55..3.14 home yes drv released q=-0.203 backoff 0.05
+[ESP32] I gripper: active, 0.0400 m (servo 2200..800 us)
+[J] J 2 1.0722 -0.3497 0.9003 -1.5005 -0.2027 0.0400
+[C21 -> ESP32] ?
+[ESP32] I control Serial; CAN online; RC age 0ms; ROS age 0ms (ROS prefix N, manual prefix P)
+[ESP32] I mux 0x70, motors on, speed scale 1.00, ready
+[ESP32] I 0 base_joint ENA14 DIR13 PUL12 SW40(open) mux0 dir+1 enc+1 ratio 3.75 limits 0.02..2.65 home yes drv hold q=1.072 backoff 0.05
+[ESP32] I 1 joint_1    ENA11 DIR10 PUL9 SW41(open) mux1 dir-1 enc+1 ratio 40.00 limits -1.60..0.30 home yes drv hold q=-0.350 backoff 0.10
+[ESP32] I 2 joint_2    ENA8 DIR18 PUL17 SW42(open) mux2 dir-1 enc-1 ratio 40.00 limits -1.23..1.60 home yes drv hold q=0.900 backoff 0.05
+[ESP32] I 3 joint_3    ENA16 DIR15 PUL7 SW2(open) mux3 dir+1 enc+1 ratio 20.00 limits -1.54..1.26 home yes drv hold q=-1.501 backoff 0.05
+[ESP32] I 4 joint_4    ENA6 DIR5 PUL4 SW1(open) mux4 dir+1 enc+1 ratio 20.00 limits -1.55..3.14 home yes drv released q=-0.203 backoff 0.05
+[ESP32] I gripper: active, 0.0400 m (servo 2200..800 us)
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[C21 -> ESP32] ?
+[ESP32] I control Serial; CAN online; RC age 0ms; ROS age 0ms (ROS prefix N, manual prefix P)
+[ESP32] I mux 0x70, motors on, speed scale 1.00, ready
+[ESP32] I 0 base_joint ENA14 DIR13 PUL12 SW40(open) mux0 dir+1 enc+1 ratio 3.75 limits 0.02..2.65 home yes drv hold q=1.072 backoff 0.05
+[ESP32] I 1 joint_1    ENA11 DIR10 PUL9 SW41(open) mux1 dir-1 enc+1 ratio 40.00 limits -1.60..0.30 home yes drv hold q=-0.350 backoff 0.10
+[ESP32] I 2 joint_2    ENA8 DIR18 PUL17 SW42(open) mux2 dir-1 enc-1 ratio 40.00 limits -1.23..1.60 home yes drv hold q=0.900 backoff 0.05
+[ESP32] I 3 joint_3    ENA16 DIR15 PUL7 SW2(open) mux3 dir+1 enc+1 ratio 20.00 limits -1.54..1.26 home yes drv hold q=-1.501 backoff 0.05
+[ESP32] I 4 joint_4    ENA6 DIR5 PUL4 SW1(open) mux4 dir+1 enc+1 ratio 20.00 limits -1.55..3.14 home yes drv released q=-0.203 backoff 0.05
+[ESP32] I gripper: active, 0.0400 m (servo 2200..800 us)
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[J] J 2 1.0722 -0.3497 0.9003 -1.5005 -0.2027 0.0400
+[C21 -> ESP32] ?
+[ESP32] I control Serial; CAN online; RC age 0ms; ROS age 0ms (ROS prefix N, manual prefix P)
+[ESP32] I mux 0x70, motors on, speed scale 1.00, ready
+[ESP32] I 0 base_joint ENA14 DIR13 PUL12 SW40(open) mux0 dir+1 enc+1 ratio 3.75 limits 0.02..2.65 home yes drv hold q=1.072 backoff 0.05
+[ESP32] I 1 joint_1    ENA11 DIR10 PUL9 SW41(open) mux1 dir-1 enc+1 ratio 40.00 limits -1.60..0.30 home yes drv hold q=-0.350 backoff 0.10
+[ESP32] I 2 joint_2    ENA8 DIR18 PUL17 SW42(open) mux2 dir-1 enc-1 ratio 40.00 limits -1.23..1.60 home yes drv hold q=0.900 backoff 0.05
+[ESP32] I 3 joint_3    ENA16 DIR15 PUL7 SW2(open) mux3 dir+1 enc+1 ratio 20.00 limits -1.54..1.26 home yes drv hold q=-1.501 backoff 0.05
+[ESP32] I 4 joint_4    ENA6 DIR5 PUL4 SW1(open) mux4 dir+1 enc+1 ratio 20.00 limits -1.55..3.14 home yes drv released q=-0.203 backoff 0.05
+[ESP32] I gripper: active, 0.0400 m (servo 2200..800 us)
+[J] J 2 1.0722 -0.3497 0.9003 -1.5006 -0.2027 0.0400
+[C21 -> ESP32] X
+[C21] C21 ABORT: A0 exceeded stage deadline; X sent for axes (X does not stop servo). No automatic resume.
+[ESP32] I stopped
+^C
+[CLOSING] Serial owner stopped
+chiew@chiew-Modern-15-B7M:~/Downloads/WeiHeng_C21N_Stable_Master_2026-11-22/ACTIVE_C21N$ 
+

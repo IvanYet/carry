@@ -1,0 +1,99 @@
+{
+  "/task1/arm_camera/bag_grasp_candidates": {
+    "message_type": "std_msgs/msg/String",
+    "received_unix": 1795236009.6856618,
+    "payload": {
+      "timestamp_unix": 1795236009.685,
+      "status": "BOTH_CONTACTS_MEASURED",
+      "rgb_cloud_delta_ms": 12.69,
+      "motion_authorized": false,
+      "coordinate_frame": "arm_camera_color_optical_frame",
+      "left": {
+        "pixel": [
+          262,
+          231
+        ],
+        "xyz_camera_m": [
+          -0.06062,
+          -0.01442,
+          0.501
+        ],
+        "method": "DIRECT_MEASUREMENT",
+        "depth_support_pixels": 129
+      },
+      "right": {
+        "pixel": [
+          332,
+          223
+        ],
+        "xyz_camera_m": [
+          0.01728,
+          -0.02097,
+          0.5
+        ],
+        "method": "DIRECT_MEASUREMENT",
+        "depth_support_pixels": 211
+      },
+      "plane_rmse_m": 0.00206,
+      "plane_inliers": 653,
+      "surface_normal_camera_xyz": [
+        0.04146,
+        0.94799,
+        -0.31559
+      ],
+      "reprojection_median_px": 0.0,
+      "floor_normal_separation_deg": 80.0,
+      "rim_mode": "AUTO",
+      "auto_rim_confidence": 1.0,
+      "auto_rim_fit_error_px": 0.83,
+      "rim_points_used": [
+        [
+          0.14999999999999997,
+          0.5150192127527885
+        ],
+        [
+          0.8500000000000001,
+          0.41022804275334934
+        ]
+      ]
+    }
+  },
+  "/arm_orbbec/contacts_base_readonly": {
+    "message_type": "std_msgs/msg/String",
+    "received_unix": 1795236010.0332828,
+    "payload": {
+      "status": "BOTH_CONTACTS_MEASURED",
+      "frame": "base_link",
+      "left_camera_xyz_m": [
+        -0.05684,
+        -0.01729,
+        0.495
+      ],
+      "right_camera_xyz_m": [
+        0.01821,
+        -0.02193,
+        0.497
+      ],
+      "left_base_xyz_m": [
+        0.2492911107317407,
+        0.504976121464032,
+        -0.11987245084863629
+      ],
+      "right_base_xyz_m": [
+        0.3125126498727421,
+        0.464466311533825,
+        -0.11539758905620773
+      ],
+      "left_method": "DIRECT_MEASUREMENT",
+      "right_method": "DIRECT_MEASUREMENT",
+      "separation_m": 0.07522,
+      "rim_confidence": 1.0,
+      "plane_rmse_m": 0.00205,
+      "rgb_cloud_delta_ms": 43.4,
+      "uses_latest_tf": true,
+      "camera_mount_calibrated": false,
+      "arm_position_live": false,
+      "motion_authorized": false
+    }
+  }
+}

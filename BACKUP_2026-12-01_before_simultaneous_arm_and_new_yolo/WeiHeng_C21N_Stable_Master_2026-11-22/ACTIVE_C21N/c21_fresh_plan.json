@@ -1,0 +1,287 @@
+{
+  "planning_revision": "C21N_FORWARD13_WRIST_FIRST_FULL_CYCLE_V1",
+  "full_cycle_model_valid": true,
+  "planned_utc": "2026-11-30T12:05:13.105227+00:00",
+  "status": "OFFLINE_CANDIDATES_ONLY_NO_PHYSICAL_EXECUTION",
+  "live_ready": {
+    "q": [
+      1.0738,
+      -0.3503,
+      0.9001,
+      -1.4984,
+      -0.2009,
+      0.04
+    ],
+    "capture_utc": "2026-11-30T12:05:09.017323+00:00",
+    "sample_count": 12,
+    "max_variability_rad": 9.999999999998899e-05,
+    "source": "domain0 actual J2 bridge, stationary READY"
+  },
+  "c21f_ik_mode": "FIRMWARE_ENVELOPE",
+  "c21f_ik_search": [
+    {
+      "mode": "ORIGINAL_A3_ENVELOPE",
+      "error_m": 0.009017049020433402,
+      "goal_q": [
+        1.1348096011454394,
+        -1.2,
+        1.1893333560877628,
+        -1.0799999999999998,
+        1.6013
+      ],
+      "proxy_actual_m": [
+        0.2512582194736591,
+        0.5307769916099512,
+        -0.016349185604435254
+      ]
+    },
+    {
+      "mode": "C21F_EXTENDED_A3_ENVELOPE",
+      "error_m": 0.009017049020433402,
+      "goal_q": [
+        1.1348096011454394,
+        -1.2,
+        1.1893333560877628,
+        -1.0799999999999998,
+        1.6013
+      ],
+      "proxy_actual_m": [
+        0.2512582194736591,
+        0.5307769916099512,
+        -0.016349185604435254
+      ]
+    },
+    {
+      "mode": "FIRMWARE_ENVELOPE",
+      "error_m": 2.245847271837042e-16,
+      "goal_q": [
+        1.1348869103769375,
+        -1.2,
+        0.008121450853791387,
+        1.1474743619893117,
+        1.6013
+      ],
+      "proxy_actual_m": [
+        0.24803774405042134,
+        0.523973814181102,
+        -0.011384058420080589
+      ]
+    }
+  ],
+  "fresh_left_base_m": [
+    0.2334816840102154,
+    0.5288965966169322,
+    -0.10540856221915551
+  ],
+  "fresh_right_base_m": [
+    0.292383160075522,
+    0.43942840762902624,
+    -0.10265115373428207
+  ],
+  "fresh_midpoint_m": [
+    0.2629324220428687,
+    0.48416250212297923,
+    -0.10402985797671879
+  ],
+  "base_face_rotation_rad": 0.013800000000000034,
+  "straight_ahead_midpoint_m": [
+    0.2695886164772979,
+    0.48048804864342826,
+    -0.10402985797671879
+  ],
+  "rim_yaw_deg": -57.431731240930084,
+  "delta_from_last_success_m": [
+    0.00828861647729795,
+    -0.00511195135657172,
+    0.0341701420232812
+  ],
+  "approach_order": [
+    0,
+    2,
+    4,
+    3,
+    1
+  ],
+  "return_order": [
+    1,
+    3,
+    4,
+    2,
+    0
+  ],
+  "wrist_first_before_descent": true,
+  "c21n_forward_offset_m": 0.012999999999999998,
+  "c21n_retreat_from_legacy_m": 0.035,
+  "c21n_forward_unit_base": [
+    0.5273628617781424,
+    0.8496401661981193,
+    0.0
+  ],
+  "c21k_correction_direction": "toward fresh camera-labeled LEFT contact (XY projection)",
+  "c21k_left_offset_m": [
+    -0.025309166924813494,
+    0.03962317065143159,
+    0.0
+  ],
+  "adaptive_forward_pullback_m": 0.035218130237950965,
+  "adaptive_left_m": 0.04701648203450087,
+  "c21k_nominal_target_m": [
+    0.2919196449239958,
+    0.5142733815582302,
+    -0.01138405842008057
+  ],
+  "camera_mount_calibrated": false,
+  "arm_position_live": false,
+  "candidates": [
+    {
+      "goal_q": [
+        1.1486869103769375,
+        -1.28,
+        0.008121450853791387,
+        1.1474743619893117,
+        1.6473
+      ],
+      "proxy_target_m": [
+        0.2407835171401841,
+        0.5273467344117313,
+        -0.01138405842008057
+      ],
+      "proxy_actual_m": [
+        0.23518217671171296,
+        0.5148746286858372,
+        -0.057238062325663114
+      ],
+      "proxy_error_m": 2.245847271837042e-16,
+      "model_valid": true,
+      "model_checks": 3514,
+      "model_only_joint_steps": [
+        "A 0 1.14869",
+        "A 2 0.00812",
+        "A 4 1.64730",
+        "A 3 1.14747",
+        "A 1 -1.28000"
+      ]
+    }
+  ],
+  "cycle_state_checks": 3514,
+  "approach_state_checks": 1606,
+  "stages_audited": [
+    {
+      "group": "APPROACH",
+      "axis": 0,
+      "goal_rad": 1.1348869103769375,
+      "samples": 20
+    },
+    {
+      "group": "APPROACH",
+      "axis": 2,
+      "goal_rad": 0.008121450853791387,
+      "samples": 224
+    },
+    {
+      "group": "APPROACH",
+      "axis": 4,
+      "goal_rad": 1.6473,
+      "samples": 464
+    },
+    {
+      "group": "APPROACH",
+      "axis": 3,
+      "goal_rad": 1.1474743619893117,
+      "samples": 663
+    },
+    {
+      "group": "APPROACH",
+      "axis": 1,
+      "goal_rad": -1.28,
+      "samples": 234
+    },
+    {
+      "group": "LIFT_AND_LOWER",
+      "axis": 1,
+      "goal_rad": -1.2650000000000001,
+      "samples": 5
+    },
+    {
+      "group": "LIFT_AND_LOWER",
+      "axis": 1,
+      "goal_rad": -1.25,
+      "samples": 5
+    },
+    {
+      "group": "LIFT_AND_LOWER",
+      "axis": 1,
+      "goal_rad": -1.05,
+      "samples": 51
+    },
+    {
+      "group": "LIFT_AND_LOWER",
+      "axis": 1,
+      "goal_rad": -0.7,
+      "samples": 89
+    },
+    {
+      "group": "LIFT_AND_LOWER",
+      "axis": 1,
+      "goal_rad": -1.05,
+      "samples": 89
+    },
+    {
+      "group": "LIFT_AND_LOWER",
+      "axis": 1,
+      "goal_rad": -1.25,
+      "samples": 51
+    },
+    {
+      "group": "LIFT_AND_LOWER",
+      "axis": 1,
+      "goal_rad": -1.2650000000000001,
+      "samples": 5
+    },
+    {
+      "group": "LIFT_AND_LOWER",
+      "axis": 1,
+      "goal_rad": -1.28,
+      "samples": 5
+    },
+    {
+      "group": "RETURN",
+      "axis": 1,
+      "goal_rad": -0.35,
+      "samples": 234
+    },
+    {
+      "group": "RETURN",
+      "axis": 3,
+      "goal_rad": -1.5,
+      "samples": 663
+    },
+    {
+      "group": "RETURN",
+      "axis": 4,
+      "goal_rad": -0.2,
+      "samples": 463
+    },
+    {
+      "group": "RETURN",
+      "axis": 2,
+      "goal_rad": 0.9,
+      "samples": 224
+    },
+    {
+      "group": "RETURN",
+      "axis": 0,
+      "goal_rad": 1.0462,
+      "samples": 24
+    }
+  ],
+  "limitations": [
+    "C21N +13mm shortened forward target is empirical and not physically tested; inspect jaw-handle alignment before closing",
+    "C21K 15mm camera-left offset has not been tested physically; photo left may not equal camera left",
+    "physical base plate/front shield not fully modeled; C21F extended A3 pose has not been physically tested",
+    "camera/arm calibration flags false unless otherwise verified",
+    "gripper has no force sensing",
+    "bag envelope is approximate and does not prove handle capture",
+    "human confirms grip and floor support"
+  ]
+}
